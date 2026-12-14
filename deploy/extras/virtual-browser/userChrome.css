@@ -1,0 +1,12 @@
+/* NovaClaude: Firefox auch auf schmalen Handy-Bildschirmen nutzbar machen.
+   Firefox hat sonst ~450 px Mindestbreite, das iPhone liefert nur ~390 px. */
+:root, #main-window { min-width: 0 !important; }
+#nav-bar, #TabsToolbar, #PersonalToolbar, #navigator-toolbox { min-width: 0 !important; }
+#urlbar-container { min-width: 120px !important; }
+#nav-bar-customization-target > :not(#urlbar-container) { flex-shrink: 1 !important; }
+.tabbrowser-tab { min-width: 60px !important; }
+@media (max-width: 600px) {
+  #PersonalToolbar,
+  #stop-reload-button, #forward-button, #sidebar-button, #firefox-view-button, #alltabs-button,
+  #fxa-toolbar-menu-button, #unified-extensions-button, #save-to-pocket-button { display: none !important; }
+}

@@ -1,0 +1,20 @@
+services:
+  firefox:
+    image: lscr.io/linuxserver/firefox:latest
+    container_name: virtual-browser
+    restart: unless-stopped
+    shm_size: 2gb
+    security_opt: [seccomp:unconfined]
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Europe/Berlin
+      - CUSTOM_USER=claude
+      - PASSWORD=${BROWSER_PASS}
+      - SUBFOLDER=/browser/
+      - FIREFOX_CLI=
+    volumes:
+      - ./config:/config
+      - ./policies.json:/usr/lib/firefox/distribution/policies.json:ro
+    ports:
+      - 127.0.0.1:3010:3000

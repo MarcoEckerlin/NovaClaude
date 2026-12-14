@@ -1,0 +1,671 @@
+/* ==========================================================================
+   CodeKüche UI — Design Tokens
+   The single source of truth. Every other file references these and only these.
+
+   Colour tokens are stored as space-separated HSL channels so that alpha
+   composition works everywhere:  hsl(var(--ck-primary) / .16)
+   ========================================================================== */
+
+:root {
+  /* ------------------------------------------------------------------ *
+   * 1. Palette — Default / Neutral (Zinc)                              *
+   * ------------------------------------------------------------------ */
+  --ck-default-50:  240 5% 98%;
+  --ck-default-100: 240 5% 96%;
+  --ck-default-200: 240 5% 90%;
+  --ck-default-300: 240 5% 84%;
+  --ck-default-400: 240 5% 65%;
+  --ck-default-500: 240 5% 46%;
+  --ck-default-600: 240 5% 34%;
+  --ck-default-700: 240 5% 26%;
+  --ck-default-800: 240 5% 16%;
+  --ck-default-900: 240 5% 10%;
+
+  /* Primary — Apple / HeroUI blue */
+  --ck-primary-50:  212 100% 95%;
+  --ck-primary-100: 212 100% 90%;
+  --ck-primary-200: 212 100% 79%;
+  --ck-primary-300: 212 100% 69%;
+  --ck-primary-400: 212 100% 58%;
+  --ck-primary-500: 212 100% 47%;
+  --ck-primary-600: 212 100% 38%;
+  --ck-primary-700: 212 100% 29%;
+  --ck-primary-800: 212 100% 19%;
+  --ck-primary-900: 212 100% 10%;
+
+  /* Secondary — violet */
+  --ck-secondary-50:  270 67% 95%;
+  --ck-secondary-100: 270 67% 89%;
+  --ck-secondary-200: 270 67% 79%;
+  --ck-secondary-300: 270 67% 68%;
+  --ck-secondary-400: 270 67% 58%;
+  --ck-secondary-500: 270 67% 47%;
+  --ck-secondary-600: 270 67% 38%;
+  --ck-secondary-700: 270 67% 28%;
+  --ck-secondary-800: 270 67% 19%;
+  --ck-secondary-900: 270 67% 9%;
+
+  /* Success — emerald */
+  --ck-success-50:  146 64% 95%;
+  --ck-success-100: 146 62% 89%;
+  --ck-success-200: 146 62% 77%;
+  --ck-success-300: 146 63% 66%;
+  --ck-success-400: 146 63% 55%;
+  --ck-success-500: 146 79% 44%;
+  --ck-success-600: 146 80% 35%;
+  --ck-success-700: 146 79% 27%;
+  --ck-success-800: 146 80% 17%;
+  --ck-success-900: 146 79% 9%;
+
+  /* Warning — amber */
+  --ck-warning-50:  37 92% 95%;
+  --ck-warning-100: 37 92% 90%;
+  --ck-warning-200: 37 92% 79%;
+  --ck-warning-300: 37 92% 69%;
+  --ck-warning-400: 37 92% 62%;
+  --ck-warning-500: 37 91% 55%;
+  --ck-warning-600: 37 91% 44%;
+  --ck-warning-700: 37 91% 33%;
+  --ck-warning-800: 37 91% 22%;
+  --ck-warning-900: 37 91% 11%;
+
+  /* Danger — rose */
+  --ck-danger-50:  339 90% 95%;
+  --ck-danger-100: 339 90% 90%;
+  --ck-danger-200: 339 90% 80%;
+  --ck-danger-300: 339 90% 70%;
+  --ck-danger-400: 339 90% 61%;
+  --ck-danger-500: 339 90% 51%;
+  --ck-danger-600: 339 90% 41%;
+  --ck-danger-700: 339 90% 31%;
+  --ck-danger-800: 339 90% 21%;
+  --ck-danger-900: 339 90% 11%;
+
+  /* ------------------------------------------------------------------ *
+   * 2. Palette shorthands + on-colour foregrounds                      *
+   * ------------------------------------------------------------------ */
+  --ck-default:   var(--ck-default-300);
+  --ck-primary:   var(--ck-primary-500);
+  --ck-secondary: var(--ck-secondary-500);
+  --ck-success:   var(--ck-success-500);
+  --ck-warning:   var(--ck-warning-500);
+  --ck-danger:    var(--ck-danger-500);
+
+  --ck-default-foreground:   240 5% 10%;
+  --ck-primary-foreground:   0 0% 100%;
+  --ck-secondary-foreground: 0 0% 100%;
+  --ck-success-foreground:   146 100% 6%;
+  --ck-warning-foreground:   37 100% 8%;
+  --ck-danger-foreground:    0 0% 100%;
+
+  /* ------------------------------------------------------------------ *
+   * 3. Semantic surfaces (light)                                       *
+   * ------------------------------------------------------------------ */
+  --ck-background: 0 0% 100%;
+  --ck-foreground: 202 24% 9%;
+
+  --ck-foreground-300: 240 5% 65%;
+  --ck-foreground-400: 240 5% 55%;
+  --ck-foreground-500: 240 5% 46%;
+  --ck-foreground-600: 240 5% 34%;
+
+  --ck-content1: 0 0% 100%;
+  --ck-content2: 240 5% 96%;
+  --ck-content3: 240 5% 90%;
+  --ck-content4: 240 5% 84%;
+
+  --ck-divider: 202 24% 9%;
+  --ck-focus:   var(--ck-primary-500);
+  --ck-overlay: 202 24% 6%;
+
+  /* Composed colour values (not channels) */
+  --ck-divider-color:   hsl(var(--ck-divider) / 0.12);
+  --ck-hairline:        1px solid hsl(var(--ck-divider) / 0.12);
+  --ck-hairline-strong: 1px solid hsl(var(--ck-divider) / 0.2);
+  --ck-ring:            0 0 0 2px hsl(var(--ck-background)), 0 0 0 4px hsl(var(--ck-focus) / 0.65);
+  --ck-ring-inset:      inset 0 0 0 2px hsl(var(--ck-focus) / 0.65);
+
+  /* Apple-style materials (vibrancy) */
+  --ck-material:       hsl(var(--ck-background) / 0.72);
+  --ck-material-thick: hsl(var(--ck-background) / 0.88);
+  --ck-material-thin:  hsl(var(--ck-background) / 0.55);
+
+  /* ---- Glas ---------------------------------------------------------- *
+   * Was Glas ausmacht, ist nicht die Unschaerfe, sondern die Kante: eine
+   * helle Linie oben, wo Licht auf die Flaeche trifft, und eine dunkle
+   * unten, wo sie abtaucht. Ohne die wirkt eine verwaschene Flaeche nur
+   * schmutzig. Deshalb steckt die Kante hier in einem Token und nicht in
+   * jeder Komponente einzeln.                                            */
+  --ck-glass-tint:     var(--ck-background);   /* Kanaele, wird mit Alpha benutzt */
+  --ck-glass-saturate: 180%;
+
+  --ck-glass-rim:
+    inset 0 1px 0 0 hsl(0 0% 100% / 0.7),
+    inset 0 0 0 1px hsl(0 0% 100% / 0.3),
+    inset 0 -1px 0 0 hsl(var(--ck-overlay) / 0.06);
+  --ck-glass-rim-soft:
+    inset 0 1px 0 0 hsl(0 0% 100% / 0.45),
+    inset 0 0 0 1px hsl(0 0% 100% / 0.18);
+  --ck-glass-shadow:    0 8px 32px -10px hsl(var(--ck-overlay) / 0.2);
+  --ck-glass-shadow-lg: 0 16px 56px -12px hsl(var(--ck-overlay) / 0.28);
+  /* Lichtpunkt, der dem Zeiger folgt (JS setzt --_gx/--_gy). */
+  --ck-glass-sheen:    hsl(0 0% 100% / 0.35);
+  /* Nur die obere Lichtlinie — fuer Leisten ohne Rundum-Rand. */
+  --ck-glass-rim-top:  inset 0 1px 0 0 hsl(0 0% 100% / 0.6);
+
+  /* ------------------------------------------------------------------ *
+   * 4. Radius                                                          *
+   * ------------------------------------------------------------------ */
+  --ck-radius-none: 0px;
+  --ck-radius-xs:   4px;
+  --ck-radius-sm:   8px;
+  --ck-radius-md:   12px;
+  --ck-radius-lg:   16px;
+  --ck-radius-xl:   20px;
+  --ck-radius-2xl:  24px;
+  --ck-radius-3xl:  32px;
+  --ck-radius-full: 9999px;
+
+  /* Theme hooks — overridden by [data-radius] on <html> */
+  --ck-radius-ctrl:    var(--ck-radius-md);
+  --ck-radius-surface: var(--ck-radius-xl);
+  /* Texteingaben folgen dem globalen Radius nur bis zu einer Grenze. Ein
+     Knopf darf eine Pille sein — ein 360 px breites Eingabefeld nicht, und
+     ein Textbereich schon gar nicht: dort wird aus radius-full eine Linse.
+     Deshalb eine eigene Stufe, die bei „full" gekappt wird. */
+  --ck-radius-field:   var(--ck-radius-md);
+
+  /* ------------------------------------------------------------------ *
+   * 5. Spacing (4px base)                                              *
+   * ------------------------------------------------------------------ */
+  --ck-space-0:  0px;
+  --ck-space-1:  4px;
+  --ck-space-2:  8px;
+  --ck-space-3:  12px;
+  --ck-space-4:  16px;
+  --ck-space-5:  20px;
+  --ck-space-6:  24px;
+  --ck-space-7:  28px;
+  --ck-space-8:  32px;
+  --ck-space-10: 40px;
+  --ck-space-12: 48px;
+  --ck-space-14: 56px;
+  --ck-space-16: 64px;
+  --ck-space-20: 80px;
+  --ck-space-24: 96px;
+  --ck-space-28: 112px;
+  --ck-space-32: 128px;
+
+  /* ------------------------------------------------------------------ *
+   * 6. Typography — Apple system stack with graceful fallbacks         *
+   * ------------------------------------------------------------------ */
+  --ck-font-sans:
+    -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
+    "Inter var", Inter, "Segoe UI Variable Text", "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, "Noto Sans", sans-serif,
+    "Apple Color Emoji", "Segoe UI Emoji";
+  --ck-font-display:
+    -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
+    "Inter var", Inter, "Segoe UI Variable Display", "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  --ck-font-mono:
+    "SF Mono", "SFMono-Regular", ui-monospace, "JetBrains Mono", "Cascadia Mono",
+    "Roboto Mono", Menlo, Consolas, "Liberation Mono", monospace;
+
+  --ck-text-2xs: 0.6875rem; /* 11 */
+  --ck-text-xs:  0.75rem;   /* 12 */
+  --ck-text-sm:  0.875rem;  /* 14 */
+  --ck-text-base: 1rem;     /* 16 */
+  --ck-text-lg:  1.125rem;  /* 18 */
+  --ck-text-xl:  1.25rem;   /* 20 */
+  --ck-text-2xl: 1.5rem;    /* 24 */
+  --ck-text-3xl: 1.875rem;  /* 30 */
+  --ck-text-4xl: 2.25rem;   /* 36 */
+  --ck-text-5xl: 3rem;      /* 48 */
+  --ck-text-6xl: 3.75rem;   /* 60 */
+  --ck-text-7xl: 4.5rem;    /* 72 */
+
+  --ck-leading-none:    1;
+  --ck-leading-tight:   1.15;
+  --ck-leading-snug:    1.3;
+  --ck-leading-normal:  1.5;
+  --ck-leading-relaxed: 1.7;
+
+  --ck-tracking-tighter: -0.03em;
+  --ck-tracking-tight:   -0.015em;
+  --ck-tracking-normal:  0em;
+  --ck-tracking-wide:    0.02em;
+  --ck-tracking-widest:  0.08em;
+
+  --ck-weight-normal:   400;
+  --ck-weight-medium:   500;
+  --ck-weight-semibold: 600;
+  --ck-weight-bold:     700;
+
+  /* ------------------------------------------------------------------ *
+   * 7. Depth — soft, layered, Apple-ish                                *
+   * ------------------------------------------------------------------ */
+  --ck-shadow-xs:
+    0 1px 2px 0 hsl(var(--ck-overlay) / 0.05);
+  --ck-shadow-sm:
+    0 1px 2px 0 hsl(var(--ck-overlay) / 0.06),
+    0 2px 8px -2px hsl(var(--ck-overlay) / 0.07);
+  --ck-shadow-md:
+    0 1px 3px 0 hsl(var(--ck-overlay) / 0.07),
+    0 8px 20px -6px hsl(var(--ck-overlay) / 0.11);
+  --ck-shadow-lg:
+    0 2px 6px -1px hsl(var(--ck-overlay) / 0.08),
+    0 18px 40px -12px hsl(var(--ck-overlay) / 0.16);
+  --ck-shadow-xl:
+    0 4px 10px -2px hsl(var(--ck-overlay) / 0.1),
+    0 32px 64px -16px hsl(var(--ck-overlay) / 0.22);
+  --ck-shadow-inner:
+    inset 0 1px 2px 0 hsl(var(--ck-overlay) / 0.08);
+
+  /* ------------------------------------------------------------------ *
+   * 8. Motion                                                          *
+   * ------------------------------------------------------------------ */
+  --ck-dur-instant: 80ms;
+  --ck-dur-fast:    140ms;
+  --ck-dur-base:    220ms;
+  --ck-dur-slow:    340ms;
+  --ck-dur-slower:  520ms;
+
+  --ck-ease-apple:  cubic-bezier(0.32, 0.72, 0, 1);
+  --ck-ease-out:    cubic-bezier(0.16, 1, 0.3, 1);
+  --ck-ease-in:     cubic-bezier(0.7, 0, 0.84, 0);
+  --ck-ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ck-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ck-ease-linear: linear;
+
+  --ck-transition:
+    color var(--ck-dur-fast) var(--ck-ease-out),
+    background-color var(--ck-dur-fast) var(--ck-ease-out),
+    border-color var(--ck-dur-fast) var(--ck-ease-out),
+    box-shadow var(--ck-dur-fast) var(--ck-ease-out),
+    opacity var(--ck-dur-fast) var(--ck-ease-out),
+    transform var(--ck-dur-fast) var(--ck-ease-out);
+
+  /* ------------------------------------------------------------------ *
+   * 9. Layering                                                        *
+   * ------------------------------------------------------------------ */
+  --ck-z-base:     0;
+  --ck-z-docked:   10;
+  --ck-z-dropdown: 1000;
+  --ck-z-sticky:   1020;
+  --ck-z-banner:   1030;
+  --ck-z-overlay:  1040;
+  --ck-z-modal:    1050;
+  --ck-z-popover:  1060;
+  --ck-z-toast:    1070;
+  --ck-z-tooltip:  1080;
+  --ck-z-max:      2147483647;
+
+  /* ------------------------------------------------------------------ *
+   * 10. Blur                                                           *
+   * ------------------------------------------------------------------ */
+  --ck-blur-xs: 4px;
+  --ck-blur-sm: 8px;
+  --ck-blur-md: 16px;
+  --ck-blur-lg: 28px;
+  --ck-blur-xl: 48px;
+
+  /* ------------------------------------------------------------------ *
+   * 11. Layout constants                                               *
+   * ------------------------------------------------------------------ */
+  --ck-container-sm:  640px;
+  --ck-container-md:  768px;
+  --ck-container-lg:  1024px;
+  --ck-container-xl:  1280px;
+  --ck-container-2xl: 1536px;
+  --ck-container:     var(--ck-container-xl);
+  --ck-gutter:        clamp(1rem, 4vw, 2.5rem);
+
+  --ck-navbar-h:  64px;
+  --ck-sidebar-w: 272px;
+
+  color-scheme: light;
+}
+
+/* ========================================================================== *
+ * Dark theme — scales flip, hue and saturation stay put.                     *
+ * Activated by .dark / [data-theme="dark"] or by system preference when no   *
+ * explicit override is present.                                              *
+ * ========================================================================== */
+
+.dark,
+[data-theme="dark"] {
+  --ck-default-50:  240 5% 10%;
+  --ck-default-100: 240 5% 16%;
+  --ck-default-200: 240 5% 22%;
+  --ck-default-300: 240 5% 28%;
+  --ck-default-400: 240 5% 40%;
+  --ck-default-500: 240 5% 52%;
+  --ck-default-600: 240 5% 64%;
+  --ck-default-700: 240 5% 74%;
+  --ck-default-800: 240 5% 84%;
+  --ck-default-900: 240 5% 94%;
+
+  --ck-primary-50:  212 100% 10%;
+  --ck-primary-100: 212 100% 16%;
+  --ck-primary-200: 212 100% 24%;
+  --ck-primary-300: 212 100% 34%;
+  --ck-primary-400: 212 100% 45%;
+  --ck-primary-500: 212 100% 56%;
+  --ck-primary-600: 212 100% 66%;
+  --ck-primary-700: 212 100% 76%;
+  --ck-primary-800: 212 100% 86%;
+  --ck-primary-900: 212 100% 94%;
+
+  --ck-secondary-50:  270 67% 12%;
+  --ck-secondary-100: 270 67% 19%;
+  --ck-secondary-200: 270 67% 28%;
+  --ck-secondary-300: 270 67% 38%;
+  --ck-secondary-400: 270 67% 50%;
+  --ck-secondary-500: 270 67% 62%;
+  --ck-secondary-600: 270 67% 71%;
+  --ck-secondary-700: 270 67% 79%;
+  --ck-secondary-800: 270 67% 87%;
+  --ck-secondary-900: 270 67% 94%;
+
+  --ck-success-50:  146 79% 9%;
+  --ck-success-100: 146 80% 15%;
+  --ck-success-200: 146 79% 22%;
+  --ck-success-300: 146 80% 30%;
+  --ck-success-400: 146 79% 40%;
+  --ck-success-500: 146 72% 50%;
+  --ck-success-600: 146 66% 62%;
+  --ck-success-700: 146 63% 72%;
+  --ck-success-800: 146 62% 82%;
+  --ck-success-900: 146 64% 92%;
+
+  --ck-warning-50:  37 91% 11%;
+  --ck-warning-100: 37 91% 18%;
+  --ck-warning-200: 37 91% 26%;
+  --ck-warning-300: 37 91% 36%;
+  --ck-warning-400: 37 91% 48%;
+  --ck-warning-500: 37 96% 60%;
+  --ck-warning-600: 37 94% 70%;
+  --ck-warning-700: 37 92% 78%;
+  --ck-warning-800: 37 92% 86%;
+  --ck-warning-900: 37 92% 93%;
+
+  --ck-danger-50:  339 90% 12%;
+  --ck-danger-100: 339 90% 19%;
+  --ck-danger-200: 339 90% 27%;
+  --ck-danger-300: 339 90% 37%;
+  --ck-danger-400: 339 90% 48%;
+  --ck-danger-500: 339 95% 60%;
+  --ck-danger-600: 339 92% 70%;
+  --ck-danger-700: 339 90% 78%;
+  --ck-danger-800: 339 90% 86%;
+  --ck-danger-900: 339 90% 93%;
+
+  --ck-default:  var(--ck-default-100);
+  --ck-default-foreground: 0 0% 100%;
+  --ck-success-foreground: 146 100% 6%;
+  --ck-warning-foreground: 37 100% 8%;
+
+  --ck-background: 0 0% 0%;
+  --ck-foreground: 210 6% 93%;
+
+  --ck-foreground-300: 240 5% 40%;
+  --ck-foreground-400: 240 5% 52%;
+  --ck-foreground-500: 240 5% 62%;
+  --ck-foreground-600: 240 5% 74%;
+
+  --ck-content1: 240 6% 8%;
+  --ck-content2: 240 5% 13%;
+  --ck-content3: 240 5% 18%;
+  --ck-content4: 240 5% 24%;
+
+  --ck-divider: 210 6% 93%;
+  --ck-overlay: 0 0% 0%;
+
+  --ck-divider-color:   hsl(var(--ck-divider) / 0.14);
+  --ck-hairline:        1px solid hsl(var(--ck-divider) / 0.14);
+  --ck-hairline-strong: 1px solid hsl(var(--ck-divider) / 0.24);
+
+  --ck-material:       hsl(var(--ck-content1) / 0.72);
+  --ck-material-thick: hsl(var(--ck-content1) / 0.9);
+  --ck-material-thin:  hsl(var(--ck-content1) / 0.5);
+
+  /* Auf Schwarz kippt die Logik: die Flaeche wird dunkler statt heller,
+     und die Lichtkante muss deutlich zurueckgenommen werden — sonst sieht
+     das Glas aus, als waere es umrandet. */
+  --ck-glass-tint: var(--ck-content1);
+  --ck-glass-rim:
+    inset 0 1px 0 0 hsl(0 0% 100% / 0.16),
+    inset 0 0 0 1px hsl(0 0% 100% / 0.08),
+    inset 0 -1px 0 0 hsl(0 0% 0% / 0.3);
+  --ck-glass-rim-soft:
+    inset 0 1px 0 0 hsl(0 0% 100% / 0.1),
+    inset 0 0 0 1px hsl(0 0% 100% / 0.06);
+  --ck-glass-shadow:    0 8px 32px -10px hsl(0 0% 0% / 0.6);
+  --ck-glass-shadow-lg: 0 16px 56px -12px hsl(0 0% 0% / 0.75);
+  --ck-glass-sheen:     hsl(0 0% 100% / 0.12);
+  --ck-glass-rim-top:   inset 0 1px 0 0 hsl(0 0% 100% / 0.14);
+
+  /* Depth reads differently on black — deepen it */
+  --ck-shadow-xs:  0 1px 2px 0 hsl(0 0% 0% / 0.4);
+  --ck-shadow-sm:  0 1px 2px 0 hsl(0 0% 0% / 0.5), 0 2px 8px -2px hsl(0 0% 0% / 0.5);
+  --ck-shadow-md:  0 1px 3px 0 hsl(0 0% 0% / 0.5), 0 8px 20px -6px hsl(0 0% 0% / 0.6);
+  --ck-shadow-lg:  0 2px 6px -1px hsl(0 0% 0% / 0.55), 0 18px 40px -12px hsl(0 0% 0% / 0.7);
+  --ck-shadow-xl:  0 4px 10px -2px hsl(0 0% 0% / 0.6), 0 32px 64px -16px hsl(0 0% 0% / 0.8);
+  --ck-shadow-inner: inset 0 1px 2px 0 hsl(0 0% 0% / 0.5);
+
+  color-scheme: dark;
+}
+
+/* Follow the OS when the author did not pin a theme. */
+@media (prefers-color-scheme: dark) {
+  /* :where() haelt die Spezifitaet bei (0,0,1). Ohne das kaeme dieser Block
+     auf (0,3,0) und wuerde die Akzent-Presets [data-accent="…"] (0,1,0)
+     sowie .dark[data-accent="…"] (0,2,0) ueberstimmen — der Akzent haette
+     im Dunkelmodus keine Wirkung. */
+  :root:where(:not([data-theme="light"]):not(.light)) {
+    --ck-default-50:  240 5% 10%;
+    --ck-default-100: 240 5% 16%;
+    --ck-default-200: 240 5% 22%;
+    --ck-default-300: 240 5% 28%;
+    --ck-default-400: 240 5% 40%;
+    --ck-default-500: 240 5% 52%;
+    --ck-default-600: 240 5% 64%;
+    --ck-default-700: 240 5% 74%;
+    --ck-default-800: 240 5% 84%;
+    --ck-default-900: 240 5% 94%;
+
+    --ck-primary-50:  212 100% 10%;
+    --ck-primary-100: 212 100% 16%;
+    --ck-primary-200: 212 100% 24%;
+    --ck-primary-300: 212 100% 34%;
+    --ck-primary-400: 212 100% 45%;
+    --ck-primary-500: 212 100% 56%;
+    --ck-primary-600: 212 100% 66%;
+    --ck-primary-700: 212 100% 76%;
+    --ck-primary-800: 212 100% 86%;
+    --ck-primary-900: 212 100% 94%;
+
+    --ck-secondary-50:  270 67% 12%;
+    --ck-secondary-100: 270 67% 19%;
+    --ck-secondary-200: 270 67% 28%;
+    --ck-secondary-300: 270 67% 38%;
+    --ck-secondary-400: 270 67% 50%;
+    --ck-secondary-500: 270 67% 62%;
+    --ck-secondary-600: 270 67% 71%;
+    --ck-secondary-700: 270 67% 79%;
+    --ck-secondary-800: 270 67% 87%;
+    --ck-secondary-900: 270 67% 94%;
+
+    --ck-success-50:  146 79% 9%;
+    --ck-success-100: 146 80% 15%;
+    --ck-success-200: 146 79% 22%;
+    --ck-success-300: 146 80% 30%;
+    --ck-success-400: 146 79% 40%;
+    --ck-success-500: 146 72% 50%;
+    --ck-success-600: 146 66% 62%;
+    --ck-success-700: 146 63% 72%;
+    --ck-success-800: 146 62% 82%;
+    --ck-success-900: 146 64% 92%;
+
+    --ck-warning-50:  37 91% 11%;
+    --ck-warning-100: 37 91% 18%;
+    --ck-warning-200: 37 91% 26%;
+    --ck-warning-300: 37 91% 36%;
+    --ck-warning-400: 37 91% 48%;
+    --ck-warning-500: 37 96% 60%;
+    --ck-warning-600: 37 94% 70%;
+    --ck-warning-700: 37 92% 78%;
+    --ck-warning-800: 37 92% 86%;
+    --ck-warning-900: 37 92% 93%;
+
+    --ck-danger-50:  339 90% 12%;
+    --ck-danger-100: 339 90% 19%;
+    --ck-danger-200: 339 90% 27%;
+    --ck-danger-300: 339 90% 37%;
+    --ck-danger-400: 339 90% 48%;
+    --ck-danger-500: 339 95% 60%;
+    --ck-danger-600: 339 92% 70%;
+    --ck-danger-700: 339 90% 78%;
+    --ck-danger-800: 339 90% 86%;
+    --ck-danger-900: 339 90% 93%;
+
+    --ck-default:  var(--ck-default-100);
+    --ck-default-foreground: 0 0% 100%;
+
+    --ck-background: 0 0% 0%;
+    --ck-foreground: 210 6% 93%;
+
+    --ck-foreground-300: 240 5% 40%;
+    --ck-foreground-400: 240 5% 52%;
+    --ck-foreground-500: 240 5% 62%;
+    --ck-foreground-600: 240 5% 74%;
+
+    --ck-content1: 240 6% 8%;
+    --ck-content2: 240 5% 13%;
+    --ck-content3: 240 5% 18%;
+    --ck-content4: 240 5% 24%;
+
+    --ck-divider: 210 6% 93%;
+    --ck-overlay: 0 0% 0%;
+
+    --ck-divider-color:   hsl(var(--ck-divider) / 0.14);
+    --ck-hairline:        1px solid hsl(var(--ck-divider) / 0.14);
+    --ck-hairline-strong: 1px solid hsl(var(--ck-divider) / 0.24);
+
+    --ck-material:       hsl(var(--ck-content1) / 0.72);
+    --ck-material-thick: hsl(var(--ck-content1) / 0.9);
+    --ck-material-thin:  hsl(var(--ck-content1) / 0.5);
+
+    /* Auf Schwarz kippt die Logik: die Flaeche wird dunkler statt heller,
+       und die Lichtkante muss deutlich zurueckgenommen werden — sonst sieht
+       das Glas aus, als waere es umrandet. */
+    --ck-glass-tint: var(--ck-content1);
+    --ck-glass-rim:
+      inset 0 1px 0 0 hsl(0 0% 100% / 0.16),
+      inset 0 0 0 1px hsl(0 0% 100% / 0.08),
+      inset 0 -1px 0 0 hsl(0 0% 0% / 0.3);
+    --ck-glass-rim-soft:
+      inset 0 1px 0 0 hsl(0 0% 100% / 0.1),
+      inset 0 0 0 1px hsl(0 0% 100% / 0.06);
+    --ck-glass-shadow:    0 8px 32px -10px hsl(0 0% 0% / 0.6);
+    --ck-glass-shadow-lg: 0 16px 56px -12px hsl(0 0% 0% / 0.75);
+    --ck-glass-sheen:     hsl(0 0% 100% / 0.12);
+    --ck-glass-rim-top:   inset 0 1px 0 0 hsl(0 0% 100% / 0.14);
+
+    --ck-shadow-xs:  0 1px 2px 0 hsl(0 0% 0% / 0.4);
+    --ck-shadow-sm:  0 1px 2px 0 hsl(0 0% 0% / 0.5), 0 2px 8px -2px hsl(0 0% 0% / 0.5);
+    --ck-shadow-md:  0 1px 3px 0 hsl(0 0% 0% / 0.5), 0 8px 20px -6px hsl(0 0% 0% / 0.6);
+    --ck-shadow-lg:  0 2px 6px -1px hsl(0 0% 0% / 0.55), 0 18px 40px -12px hsl(0 0% 0% / 0.7);
+    --ck-shadow-xl:  0 4px 10px -2px hsl(0 0% 0% / 0.6), 0 32px 64px -16px hsl(0 0% 0% / 0.8);
+    --ck-shadow-inner: inset 0 1px 2px 0 hsl(0 0% 0% / 0.5);
+
+    color-scheme: dark;
+  }
+}
+
+/* ========================================================================== *
+ * Global radius scale — <html data-radius="sm">                              *
+ * ========================================================================== */
+[data-radius="none"] { --ck-radius-ctrl: var(--ck-radius-none); --ck-radius-surface: var(--ck-radius-none); --ck-radius-field: var(--ck-radius-none); }
+[data-radius="sm"]   { --ck-radius-ctrl: var(--ck-radius-sm);   --ck-radius-surface: var(--ck-radius-md);   --ck-radius-field: var(--ck-radius-sm); }
+[data-radius="md"]   { --ck-radius-ctrl: var(--ck-radius-md);   --ck-radius-surface: var(--ck-radius-xl);   --ck-radius-field: var(--ck-radius-md); }
+[data-radius="lg"]   { --ck-radius-ctrl: var(--ck-radius-lg);   --ck-radius-surface: var(--ck-radius-2xl);  --ck-radius-field: var(--ck-radius-md); }
+/* Texteingaben bleiben ab „lg" bei 12px stehen. Grund ist nicht das Feld
+   selbst, sondern der Fokusring: --ck-ring legt aussen 4px Spread an, und
+   box-shadow-Spread vergroessert den Eckradius mit. Bei einem 32px hohen
+   Feld (data-size="sm") wird aus 16px Feldradius ein Ring mit 20px — und
+   der Ringkasten ist 40px hoch, also exakt eine Kapsel. Bei 12px bleibt der
+   Ring bei 16px und damit in jeder Groesse ein Rechteck mit runden Ecken.
+   Knoepfe, Chips und Avatare folgen dem globalen Radius weiterhin ganz. */
+[data-radius="full"] { --ck-radius-ctrl: var(--ck-radius-full); --ck-radius-surface: var(--ck-radius-3xl);  --ck-radius-field: var(--ck-radius-md); }
+
+/* ========================================================================== *
+ * Accent presets — <html data-accent="purple">                               *
+ * Re-points the whole primary ramp; every component follows automatically.   *
+ * ========================================================================== */
+[data-accent="purple"] {
+  --ck-primary-50: 270 67% 95%;  --ck-primary-100: 270 67% 89%;
+  --ck-primary-200: 270 67% 79%; --ck-primary-300: 270 67% 68%;
+  --ck-primary-400: 270 67% 58%; --ck-primary-500: 270 67% 47%;
+  --ck-primary-600: 270 67% 38%; --ck-primary-700: 270 67% 28%;
+  --ck-primary-800: 270 67% 19%; --ck-primary-900: 270 67% 9%;
+}
+.dark[data-accent="purple"], [data-theme="dark"][data-accent="purple"] {
+  --ck-primary-500: 270 67% 62%; --ck-primary-400: 270 67% 50%;
+  --ck-primary-600: 270 67% 71%;
+}
+
+[data-accent="pink"] {
+  --ck-primary-50: 339 90% 95%;  --ck-primary-100: 339 90% 90%;
+  --ck-primary-200: 339 90% 80%; --ck-primary-300: 339 90% 70%;
+  --ck-primary-400: 339 90% 61%; --ck-primary-500: 339 90% 51%;
+  --ck-primary-600: 339 90% 41%; --ck-primary-700: 339 90% 31%;
+  --ck-primary-800: 339 90% 21%; --ck-primary-900: 339 90% 11%;
+}
+.dark[data-accent="pink"], [data-theme="dark"][data-accent="pink"] {
+  --ck-primary-500: 339 95% 60%; --ck-primary-400: 339 90% 48%;
+  --ck-primary-600: 339 92% 70%;
+}
+
+[data-accent="green"] {
+  --ck-primary-50: 146 64% 95%;  --ck-primary-100: 146 62% 89%;
+  --ck-primary-200: 146 62% 77%; --ck-primary-300: 146 63% 66%;
+  --ck-primary-400: 146 63% 55%; --ck-primary-500: 146 79% 38%;
+  --ck-primary-600: 146 80% 30%; --ck-primary-700: 146 79% 24%;
+  --ck-primary-800: 146 80% 16%; --ck-primary-900: 146 79% 9%;
+}
+.dark[data-accent="green"], [data-theme="dark"][data-accent="green"] {
+  --ck-primary-500: 146 72% 45%; --ck-primary-400: 146 79% 36%;
+  --ck-primary-600: 146 66% 58%;
+}
+
+[data-accent="orange"] {
+  --ck-primary-50: 24 95% 95%;   --ck-primary-100: 24 95% 90%;
+  --ck-primary-200: 24 95% 80%;  --ck-primary-300: 24 95% 70%;
+  --ck-primary-400: 24 95% 61%;  --ck-primary-500: 24 95% 50%;
+  --ck-primary-600: 24 95% 41%;  --ck-primary-700: 24 95% 31%;
+  --ck-primary-800: 24 95% 21%;  --ck-primary-900: 24 95% 11%;
+  --ck-primary-foreground: 0 0% 100%;
+}
+.dark[data-accent="orange"], [data-theme="dark"][data-accent="orange"] {
+  --ck-primary-500: 24 95% 58%;  --ck-primary-400: 24 95% 47%;
+  --ck-primary-600: 24 95% 68%;
+}
+
+[data-accent="graphite"] {
+  --ck-primary-50: 240 5% 96%;   --ck-primary-100: 240 5% 90%;
+  --ck-primary-200: 240 5% 80%;  --ck-primary-300: 240 5% 65%;
+  --ck-primary-400: 240 5% 40%;  --ck-primary-500: 240 6% 14%;
+  --ck-primary-600: 240 6% 10%;  --ck-primary-700: 240 6% 8%;
+  --ck-primary-800: 240 6% 6%;   --ck-primary-900: 240 6% 4%;
+  --ck-primary-foreground: 0 0% 100%;
+}
+.dark[data-accent="graphite"], [data-theme="dark"][data-accent="graphite"] {
+  --ck-primary-50: 240 5% 10%;   --ck-primary-100: 240 5% 16%;
+  --ck-primary-200: 240 5% 24%;  --ck-primary-300: 240 5% 40%;
+  --ck-primary-400: 240 5% 70%;  --ck-primary-500: 0 0% 100%;
+  --ck-primary-600: 0 0% 94%;    --ck-primary-700: 0 0% 88%;
+  --ck-primary-800: 0 0% 80%;    --ck-primary-900: 0 0% 70%;
+  --ck-primary-foreground: 240 6% 8%;
+}

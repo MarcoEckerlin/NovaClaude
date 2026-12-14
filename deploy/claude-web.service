@@ -1,0 +1,20 @@
+[Unit]
+Description=NovaClaude (Web-UI für Claude Code)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=claude
+Group=claude
+WorkingDirectory=/opt/claude-web
+EnvironmentFile=/etc/claude-web/env
+EnvironmentFile=-/etc/claude-web/env.browser
+Environment=NODE_ENV=production
+Environment=PATH=/home/claude/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+ExecStart=/usr/bin/node /opt/claude-web/server.mjs
+Restart=always
+RestartSec=3
+# Claude soll vollen Zugriff haben (sudo) – daher bewusst keine Sandbox-Optionen.
+
+[Install]
+WantedBy=multi-user.target

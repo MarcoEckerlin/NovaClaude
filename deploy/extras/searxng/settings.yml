@@ -1,0 +1,13 @@
+use_default_settings: true
+general:
+  instance_name: "NovaClaude-Suche"
+server:
+  secret_key: "__SECRET__"   # wird vom Installer ersetzt
+  limiter: false
+  image_proxy: false
+search:
+  safe_search: 0
+  default_lang: "de"
+  formats:
+    - html
+    - json

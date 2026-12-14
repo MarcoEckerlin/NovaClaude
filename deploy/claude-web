@@ -1,0 +1,40 @@
+#!/bin/bash
+# Verwaltung für NovaClaude
+set -e
+ENVF=/etc/claude-web/env
+need_root() { [ "$(id -u)" = 0 ] || exec sudo "$0" "$@"; }
+case "$1" in
+  user)    need_root "$@"; cd /opt/claude-web && exec sudo -u claude -H node cli.mjs "$@" ;;
+  token)   need_root "$@"
+           echo "1) Gleich erscheint ein Link – auf iPhone/PC öffnen, mit deinem Claude-Abo anmelden, Code zurück einfügen."
+           echo "2) Danach den angezeigten Token (sk-ant-oat…) unten einfügen."
+           echo; sudo -u claude -H /home/claude/.local/bin/claude setup-token || true; echo
+           read -rsp "Token einfügen: " T; echo
+           [ -n "$T" ] || { echo "Abgebrochen."; exit 1; }
+           sed -i '/^#\?CLAUDE_CODE_OAUTH_TOKEN=/d' "$ENVF"; echo "CLAUDE_CODE_OAUTH_TOKEN=$T" >> "$ENVF"
+           systemctl restart claude-web; echo "Gespeichert, Dienst neu gestartet." ;;
+  domain)  need_root "$@"
+           D="$2"
+           if [ "$D" = remove ] && [ -n "$3" ]; then rm -f "/etc/caddy/claude-domains/$3"; systemctl reload caddy; echo "Entfernt: $3"; exit 0; fi
+           [[ "$D" =~ ^[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$ ]] || { echo "Usage: claude-web domain meine.domain.de | claude-web domain remove meine.domain.de"; ls /etc/caddy/claude-domains/ 2>/dev/null; exit 1; }
+           printf '%s {\n\timport claude\n}\n' "$D" > "/etc/caddy/claude-domains/$D"
+           caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile >/dev/null && systemctl reload caddy
+           echo "https://$D eingerichtet. Voraussetzungen: DNS-Eintrag (A/AAAA bzw. DynDNS) zeigt auf deine öffentliche IP,"
+           echo "Router leitet TCP 80 und 443 an $(hostname -I | awk '{print $1}') weiter. Zertifikat holt Caddy automatisch (Let's Encrypt)."
+           echo "Status: journalctl -u caddy -f" ;;
+  restart|start|stop|status) need_root "$@"; exec systemctl "$1" claude-web ;;
+  logs)    exec journalctl -u claude-web -f -n 100 ;;
+  update)  need_root "$@"; cd /opt/claude-web && sudo -u claude -H npm update --silent @anthropic-ai/claude-agent-sdk && systemctl restart claude-web && echo "Aktualisiert." ;;
+  *) cat <<USAGE
+claude-web user add <name>        Login anlegen (Passwort + 2FA-QR-Code)
+claude-web user passwd <name>     Passwort ändern (meldet alle Geräte ab)
+claude-web user totp <name>       2FA neu einrichten
+claude-web user pin <name>        PIN ändern (Login über Tailscale)
+claude-web user logout-all <name> Alle Geräte abmelden
+claude-web user del|list <name>
+claude-web domain <domain>        Eigene Domain mit echtem HTTPS-Zertifikat (Internet-Zugang)
+claude-web domain remove <domain>
+claude-web token                  Claude mit deinem Abo verbinden (einfacher: Web → Einstellungen → Claude-Verbindung)
+claude-web status|restart|logs|update
+USAGE
+esac

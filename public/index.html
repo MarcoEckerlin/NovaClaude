@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<title>NovaClaude</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="NovaClaude">
+<meta name="theme-color" content="#f7f7fd" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#090a14" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/icon-180.png">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="icon" href="/icon-192.png" sizes="192x192">
+<link rel="stylesheet" href="/vendor/codekueche/codekueche.min.css">
+<link rel="stylesheet" href="/vendor/xterm.css">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/ck-theme.css">
+<link rel="stylesheet" href="/sys.css?v=key1">
+<link rel="stylesheet" href="/nova-theme.css">
+</head>
+<body class="ck-body">
+<svg class="sprite" aria-hidden="true">
+  <defs>
+    <symbol id="i-logo" viewBox="0 0 24 24"><path d="M10.5 4c.7 4.4 3 6.8 7.5 7.5-4.5.7-6.8 3-7.5 7.5-.7-4.5-3-6.8-7.5-7.5 4.5-.7 6.8-3.1 7.5-7.5z"/><path d="M18.5 2.2c.3 1.6 1 2.3 2.6 2.6-1.6.3-2.3 1-2.6 2.6-.3-1.6-1-2.3-2.6-2.6 1.6-.3 2.3-1 2.6-2.6z" fill="currentColor" stroke="none"/><circle cx="19" cy="18.5" r="1.1" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-git" viewBox="0 0 24 24"><circle cx="6" cy="5.5" r="2.2"/><circle cx="6" cy="18.5" r="2.2"/><circle cx="18" cy="8" r="2.2"/><path d="M6 7.7v8.6M18 10.2c0 4.3-5 3.6-10.4 6.6"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h10"/></symbol>
+    <symbol id="i-sidebar" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M9.5 4.5v15"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-clip" viewBox="0 0 24 24"><path d="M20.5 11.5 12 20a5 5 0 0 1-7-7l8.5-8.5a3.3 3.3 0 0 1 4.7 4.7L9.6 17.8a1.7 1.7 0 0 1-2.4-2.4L15 7.6"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.8"/><path d="m4 17 5-4.5 4 3.5 3-2.5 4.5 3.5"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2" fill="currentColor"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.4 3.6 5.2 3.6 8.5s-1 6.1-3.6 8.5c-2.6-2.4-3.6-5.2-3.6-8.5s1-6.1 3.6-8.5z"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M5 18.5V6.5A2.5 2.5 0 0 1 7.5 4h9A2.5 2.5 0 0 1 19 6.5v7a2.5 2.5 0 0 1-2.5 2.5H9z"/></symbol>
+    <symbol id="i-note" viewBox="0 0 24 24"><path d="M7 3.5h7l4.5 4.5v11A1.5 1.5 0 0 1 17 20.5H7A1.5 1.5 0 0 1 5.5 19V5A1.5 1.5 0 0 1 7 3.5z"/><path d="M14 3.5V8h4.5M8.5 12.5h7M8.5 16h5"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3.5 7A1.5 1.5 0 0 1 5 5.5h4l2 2h8A1.5 1.5 0 0 1 20.5 9v9a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 18z"/></symbol>
+    <symbol id="i-folder-plus" viewBox="0 0 24 24"><path d="M3.5 7A1.5 1.5 0 0 1 5 5.5h4l2 2h8A1.5 1.5 0 0 1 20.5 9v9a1.5 1.5 0 0 1-1.5 1.5H5A1.5 1.5 0 0 1 3.5 18z"/><path d="M12 11v5M9.5 13.5h5"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M7 3.5h7l4.5 4.5v11A1.5 1.5 0 0 1 17 20.5H7A1.5 1.5 0 0 1 5.5 19V5A1.5 1.5 0 0 1 7 3.5z"/><path d="M14 3.5V8h4.5"/></symbol>
+    <symbol id="i-server" viewBox="0 0 24 24"><rect x="4" y="4.5" width="16" height="6" rx="1.5"/><rect x="4" y="13.5" width="16" height="6" rx="1.5"/><path d="M7.5 7.5h.01M7.5 16.5h.01"/></symbol>
+    <symbol id="i-plug" viewBox="0 0 24 24"><path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0zM12 17v4"/></symbol>
+    <symbol id="i-logout" viewBox="0 0 24 24"><path d="M14 4.5h4A1.5 1.5 0 0 1 19.5 6v12a1.5 1.5 0 0 1-1.5 1.5h-4M10 16l-4-4 4-4M6 12h10"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M9 4h6l-1 5 3 3v1.5H7V12l3-3zM12 13.5V20"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M5 7h14M10 7V5h4v2M7 7l1 12.5h8L17 7"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v2.5"/></symbol>
+    <symbol id="i-speaker" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4zM15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6a1.5 1.5 0 0 0-1.5-1.5H6A1.5 1.5 0 0 0 4.5 6v8A1.5 1.5 0 0 0 6 15.5h2.5"/></symbol>
+    <symbol id="i-save" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 19.5h14"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3 5.5 13.5H12L11 21l7.5-10.5H12z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M19.5 14.5A7.5 7.5 0 0 1 9.5 4.5a7.5 7.5 0 1 0 10 10z"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 15V4M7 9l5-5 5 5M5 19.5h14"/></symbol>
+    <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M5.5 18.5l1.7-1.7M16.8 7.2l1.7-1.7"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V19a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 19z"/></symbol>
+  </defs>
+</svg>
+
+<section id="login" class="login" hidden>
+  <form id="pinForm" class="login-card" hidden>
+    <div class="login-logo"><svg><use href="#i-logo"/></svg></div>
+    <h1>NovaClaude</h1>
+    <p class="muted">Gib deine PIN ein.</p>
+    <label class="field"><span>PIN</span><input name="pin" type="password" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="12" required></label>
+    <button class="btn primary wide" type="submit">Anmelden</button>
+    <p class="err" id="pinErr" role="alert"></p>
+  </form>
+  <form id="loginForm" class="login-card" autocomplete="on">
+    <div class="login-logo"><svg><use href="#i-logo"/></svg></div>
+    <h1>NovaClaude</h1>
+    <p class="muted">Melde dich an, um weiterzumachen.</p>
+    <label class="field"><span>Benutzer</span><input name="username" autocomplete="username" autocapitalize="none" required></label>
+    <label class="field"><span>Passwort</span><input name="password" type="password" autocomplete="current-password" required></label>
+    <label class="field"><span>2FA-Code</span><input name="totp" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9 ]{6,7}" maxlength="7" required></label>
+    <button class="btn primary wide" type="submit">Anmelden</button>
+    <p class="err" id="loginErr" role="alert"></p>
+    <button type="button" class="link-btn" id="forgotLink">Passwort vergessen?</button>
+  </form>
+  <form id="forgotForm" class="login-card" hidden>
+    <div class="login-logo"><svg><use href="#i-logo"/></svg></div>
+    <h1>Passwort vergessen</h1>
+    <p class="muted">Gib Benutzername oder E-Mail ein. Wenn ein Konto mit hinterlegter Adresse existiert, schicken wir einen Link.</p>
+    <label class="field"><span>Benutzer oder E-Mail</span><input name="username" autocapitalize="none" required></label>
+    <button class="btn primary wide" type="submit">Link senden</button>
+    <p class="err" id="forgotMsg" role="status"></p>
+    <button type="button" class="link-btn" data-back-login>Zurück zur Anmeldung</button>
+  </form>
+  <form id="resetForm" class="login-card" hidden>
+    <div class="login-logo"><svg><use href="#i-logo"/></svg></div>
+    <h1>Neues Passwort</h1>
+    <p class="muted">Mindestens 12 Zeichen. Danach meldest du dich wie gewohnt mit 2FA-Code an.</p>
+    <label class="field"><span>Neues Passwort</span><input name="password" type="password" autocomplete="new-password" minlength="12" required></label>
+    <label class="field"><span>Wiederholen</span><input name="password2" type="password" autocomplete="new-password" minlength="12" required></label>
+    <button class="btn primary wide" type="submit">Passwort speichern</button>
+    <p class="err" id="resetMsg" role="alert"></p>
+    <button type="button" class="link-btn" data-back-login>Zurück zur Anmeldung</button>
+  </form>
+</section>
+
+<div id="app" class="shell" hidden>
+  <aside id="sidebar" class="sidebar">
+    <div class="side-top">
+      <button class="icon-btn" id="sideToggle" title="Seitenleiste ausblenden" aria-label="Seitenleiste umschalten"><svg><use href="#i-sidebar"/></svg></button>
+      <span class="side-brand"><svg class="brand-logo"><use href="#i-logo"/></svg>NovaClaude</span>
+    </div>
+    <button id="newBtn" class="side-new"><span class="plus-circle"><svg><use href="#i-plus"/></svg></span>Neuer Chat</button>
+    <nav class="nav">
+      <button data-view="notes"><svg><use href="#i-note"/></svg>Notizen</button>
+      <button data-view="files"><svg><use href="#i-folder"/></svg>Projekte</button>
+      <button data-view="browser"><svg><use href="#i-globe"/></svg>Browser</button>
+      <button data-view="sys"><svg><use href="#i-bolt"/></svg>System</button>
+      <button data-view="settings"><svg><use href="#i-gear"/></svg>Einstellungen</button>
+    </nav>
+    <p class="side-label">Letzte</p>
+    <ul id="sessionList" class="side-list"></ul>
+    <div class="side-foot">
+      <button id="userBtn" class="user-btn"><span class="avatar" id="avatar"></span><span class="user-txt"><b id="whoami"></b><small id="hostLabel"></small></span><svg><use href="#i-down"/></svg></button>
+      <div id="userMenu" class="menu up" hidden>
+        <button id="themeBtn"><svg><use href="#i-moon"/></svg><span>Design wechseln</span></button>
+        <button id="logoutBtn"><svg><use href="#i-logout"/></svg>Abmelden</button>
+      </div>
+    </div>
+  </aside>
+  <div id="backdrop" class="backdrop"></div>
+
+  <div class="main">
+    <header class="top">
+      <button class="icon-btn mobile-only" id="menuBtn" aria-label="Menü öffnen"><svg><use href="#i-menu"/></svg></button>
+      <button class="icon-btn collapsed-only" id="sideOpen" aria-label="Seitenleiste einblenden"><svg><use href="#i-sidebar"/></svg></button>
+      <h2 id="viewTitle" class="top-title"></h2>
+      <button id="projChip" class="proj-chip" hidden></button>
+      <button class="icon-btn mobile-only" id="newBtnTop" aria-label="Neuer Chat"><svg><use href="#i-plus"/></svg></button>
+    </header>
+
+    <main id="chatView" class="view chat">
+      <div id="authWarn" class="banner" hidden><span id="authWarnText">Claude ist noch nicht verbunden.</span> <button class="btn primary small" type="button" id="authWarnBtn">Jetzt verbinden</button></div>
+      <div id="messages" class="messages"><div class="col" id="msgCol"></div></div>
+      <div class="composer-zone" id="composerZone">
+        <div id="welcome" class="welcome">
+          <h1><svg class="welcome-logo"><use href="#i-logo"/></svg><span id="greeting">Hallo</span></h1>
+        </div>
+        <div id="queueList" class="queue" hidden></div>
+        <div class="composer" id="composer">
+          <div id="ctxList" class="chips"></div>
+          <div id="attachList" class="chips"></div>
+          <textarea id="prompt" rows="1" placeholder="Wie kann ich helfen?" enterkeyhint="send"></textarea>
+          <div class="composer-bar">
+            <div class="pop-anchor">
+              <button id="plusBtn" class="tool-btn" aria-label="Hinzufügen" aria-haspopup="menu"><svg><use href="#i-plus"/></svg></button>
+              <div id="plusMenu" class="menu" hidden>
+                <label><svg><use href="#i-clip"/></svg>Dateien hochladen<input id="fileInput" type="file" multiple hidden></label>
+                <label><svg><use href="#i-image"/></svg>Fotos und Bilder<input id="imageInput" type="file" accept="image/*" multiple hidden></label>
+                <button id="pickFolder"><svg><use href="#i-folder"/></svg>Ordner auswählen …</button>
+                <div class="menu-sep"></div>
+                <button class="sub-head" data-sub="machineToggles" aria-expanded="false"><svg><use href="#i-server"/></svg>Maschinen<svg class="chev"><use href="#i-down"/></svg></button>
+                <div id="machineToggles" class="submenu" hidden></div>
+                <button class="sub-head" data-sub="connToggles" aria-expanded="false"><svg><use href="#i-plug"/></svg>Konnektoren<svg class="chev"><use href="#i-down"/></svg></button>
+                <div id="connToggles" class="submenu" hidden></div>
+              </div>
+            </div>
+            <span class="grow"></span>
+            <div class="pop-anchor">
+              <button id="modelBtn" class="model-btn" aria-haspopup="menu"><span id="modelSummary"></span><svg><use href="#i-down"/></svg></button>
+              <div id="modelMenu" class="menu right" hidden>
+                <p class="menu-label">Modell</p>
+                <div data-group="model">
+                  <button data-v=""><span><b>Standard</b><small>Wie in Claude Code eingestellt</small></span></button>
+                  <button data-v="opus"><span><b>Opus</b><small>Am leistungsstärksten</small></span></button>
+                  <button data-v="sonnet"><span><b>Sonnet</b><small>Schnell und klug</small></span></button>
+                  <button data-v="haiku"><span><b>Haiku</b><small>Am schnellsten</small></span></button>
+                </div>
+                <div id="extModelsWrap" hidden>
+                  <div class="menu-sep"></div>
+                  <p class="menu-label">Weitere Modelle</p>
+                  <div id="extModels" data-group="model"></div>
+                </div>
+                <div class="menu-sep"></div>
+                <p class="menu-label">Aufwand</p>
+                <div data-group="effort" class="seg">
+                  <button data-v="">Auto</button><button data-v="low">Niedrig</button><button data-v="medium">Mittel</button><button data-v="high">Hoch</button><button data-v="xhigh">Sehr hoch</button><button data-v="max">Max</button>
+                </div>
+                <div class="menu-sep"></div>
+                <button id="fastToggle" class="toggle-row"><svg><use href="#i-bolt"/></svg><span><b>Schnellmodus</b><small>Schneller, verbraucht dein Abo-Limit deutlich schneller</small></span><i class="switch"></i></button>
+                <button id="planToggle" class="toggle-row"><svg><use href="#i-eye"/></svg><span><b>Nur planen</b><small>Claude ändert nichts, plant nur</small></span><i class="switch"></i></button>
+              </div>
+            </div>
+            <button id="micBtn" class="tool-btn" aria-label="Spracheingabe" title="Spracheingabe"><svg><use href="#i-mic"/></svg></button>
+            <button id="sendBtn" class="send" aria-label="Senden"><svg><use href="#i-send"/></svg></button>
+            <button id="stopBtn" class="send stop" aria-label="Stoppen" hidden><svg><use href="#i-stop"/></svg></button>
+          </div>
+        </div>
+        <div id="suggestions" class="suggestions"></div>
+      </div>
+    </main>
+
+    <main id="notesView" class="view notes" hidden>
+      <div class="notes-list-pane">
+        <div class="pane-head">
+          <input id="noteSearch" type="search" placeholder="Notizen durchsuchen" aria-label="Notizen durchsuchen">
+          <button id="noteNew" class="btn primary small"><svg><use href="#i-plus"/></svg>Neu</button>
+        </div>
+        <ul id="noteList" class="list"></ul>
+      </div>
+      <div class="note-pane empty-state">
+        <div class="note-bar">
+          <button class="icon-btn mobile-only" id="noteBack" aria-label="Zurück"><svg><use href="#i-back"/></svg></button>
+          <span id="noteStatus" class="note-status"></span>
+          <button id="notePreviewBtn" class="icon-btn" title="Vorschau" aria-label="Vorschau"><svg><use href="#i-eye"/></svg></button>
+          <button id="notePin" class="icon-btn" title="Anheften" aria-label="Anheften"><svg><use href="#i-pin"/></svg></button>
+          <button id="noteAsk" class="btn secondary small" title="Mit Claude bearbeiten"><svg><use href="#i-logo"/></svg><span>Mit Claude bearbeiten</span></button>
+          <button id="noteDel" class="icon-btn danger" title="Löschen" aria-label="Löschen"><svg><use href="#i-trash"/></svg></button>
+        </div>
+        <div id="noteConflict" class="banner" hidden>
+          Die Notiz wurde inzwischen geändert (z. B. von Claude).
+          <button id="noteReload" class="btn secondary small">Neue Fassung laden</button>
+          <button id="noteForce" class="btn ghost small">Meine behalten</button>
+        </div>
+        <textarea id="noteText" class="note-text" placeholder="# Titel&#10;&#10;Notiz schreiben …"></textarea>
+        <div id="notePreview" class="note-text md" hidden></div>
+        <div class="empty">Wähle links eine Notiz oder lege eine neue an.</div>
+      </div>
+    </main>
+
+    <main id="browserView" class="view" hidden>
+      <iframe id="browserFrame" title="Virtueller Browser" allow="clipboard-read; clipboard-write; fullscreen; autoplay"></iframe>
+    </main>
+
+    <main id="filesView" class="view page" hidden>
+      <div class="page-col">
+        <div class="page-head">
+          <nav id="crumbs" class="crumbs"></nav>
+          <div class="actions">
+            <button id="fsGitPull" class="btn secondary small" hidden><svg><use href="#i-down"/></svg>Aktualisieren</button>
+            <button id="fsGithub" class="btn secondary small"><svg><use href="#i-git"/></svg>GitHub</button>
+            <button id="fsMkdir" class="btn secondary small"><svg><use href="#i-folder-plus"/></svg>Neuer Ordner</button>
+            <label class="btn secondary small"><svg><use href="#i-upload"/></svg>Hochladen<input id="fsUpload" type="file" multiple hidden></label>
+            <button id="fsUseCwd" class="btn primary small">Im Chat verwenden</button>
+          </div>
+        </div>
+        <ul id="fsList" class="list boxed"></ul>
+        <div id="fsChatsBox" hidden>
+          <p class="side-label">Chats in diesem Projekt</p>
+          <ul id="fsChats" class="list boxed"></ul>
+        </div>
+        <p class="muted small">Die Weboberfläche sieht nur <code id="rootLabel">/home/project</code>. Claude selbst hat Zugriff auf das ganze System.</p>
+      </div>
+    </main>
+
+    <main id="sysView" class="view sys" hidden></main>
+
+    <main id="hostsView" class="view page" hidden>
+      <div class="page-col">
+        <p class="muted">NovaClaude steuert diese Rechner per SSH. Für jede Maschine wird automatisch ein eigener Schlüssel erzeugt und mit deinem Passwort einmalig installiert. Das Passwort wird nicht gespeichert.</p>
+        <ul id="hostList" class="list boxed"></ul>
+        <form id="hostForm" class="box">
+          <h3>Maschine verbinden</h3>
+          <div class="grid">
+            <label class="field"><span>Name (Alias)</span><input name="alias" placeholder="nas" autocapitalize="none" required></label>
+            <label class="field"><span>Host oder IP</span><input name="host" placeholder="192.168.1.20" autocapitalize="none" required></label>
+            <label class="field"><span>Benutzer</span><input name="user" placeholder="root" autocapitalize="none" required></label>
+            <label class="field"><span>Port</span><input name="port" type="number" value="22" inputmode="numeric"></label>
+            <label class="field"><span>Passwort</span><input name="password" type="password" autocomplete="off" required></label>
+            <label class="field"><span>Beschreibung für Claude</span><input name="note" placeholder="Synology NAS, Docker-Host …"></label>
+          </div>
+          <button class="btn primary" type="submit" id="hostSubmit">Maschine verbinden</button>
+          <p class="err" id="hostErr" role="alert"></p>
+        </form>
+      </div>
+    </main>
+    <main id="settingsView" class="view page" hidden>
+      <div class="page-col settings">
+        <div id="setClaude" class="box">
+          <h3>Claude-Verbindung</h3>
+          <p class="muted small" data-status>Wird geprüft …</p>
+          <div data-step="idle">
+            <button class="btn primary small" type="button" data-start>Mit Claude-Abo verbinden</button>
+          </div>
+          <div data-step="waiting" hidden>
+            <p class="small"><b>1.</b> Anmeldeseite öffnen und mit deinem Claude-Konto bestätigen:</p>
+            <a class="btn primary small" data-link target="_blank" rel="noopener">Anmeldeseite öffnen ↗</a>
+            <p class="small"><b>2.</b> Den angezeigten Code kopieren und hier einfügen:</p>
+            <label class="field"><input data-code type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Code einfügen"></label>
+            <button class="btn primary small" type="button" data-send>Verbinden</button>
+            <button class="btn ghost small" type="button" data-cancel>Abbrechen</button>
+          </div>
+          <p class="note-msg" data-msg></p>
+        </div>
+
+        <form id="setAccount" class="box">
+          <h3>Konto</h3>
+          <p class="muted small">Die E-Mail-Adresse wird für „Passwort vergessen“ gebraucht.</p>
+          <label class="field"><span>E-Mail-Adresse</span><input name="email" type="email" autocomplete="email" placeholder="du@beispiel.de"></label>
+          <button class="btn primary small" type="submit">Speichern</button>
+          <p class="note-msg" data-msg></p>
+          <hr>
+          <h4>Passwort ändern</h4>
+          <div class="grid">
+            <label class="field"><span>Aktuelles Passwort</span><input name="current" type="password" autocomplete="current-password"></label>
+            <label class="field"><span>Neues Passwort (min. 12 Zeichen)</span><input name="password" type="password" autocomplete="new-password" minlength="12"></label>
+          </div>
+          <button class="btn secondary small" type="button" id="setPwBtn">Passwort ändern</button>
+          <button class="btn ghost small" type="button" id="setLogoutAll">Überall abmelden</button>
+          <p class="note-msg" data-msg2></p>
+          <hr>
+          <h4>PIN ändern</h4>
+          <div class="grid">
+            <label class="field"><span>Aktuelle PIN</span><input name="currentPin" type="password" inputmode="numeric" autocomplete="off"></label>
+            <label class="field"><span>Neue PIN (6 bis 12 Ziffern)</span><input name="newPin" type="password" inputmode="numeric" autocomplete="off" maxlength="12"></label>
+          </div>
+          <button class="btn secondary small" type="button" id="setPinBtn">PIN ändern</button>
+          <p class="note-msg" data-msg3></p>
+        </form>
+
+        <form id="setSmtp" class="box">
+          <h3>E-Mail (SMTP)</h3>
+          <p class="muted small">Für Fehlerberichte und Passwort-Resets.</p>
+          <div class="grid">
+            <label class="field"><span>Server</span><input name="host" placeholder="smtp.example.com" autocapitalize="none"></label>
+            <label class="field"><span>Port</span><input name="port" type="number" inputmode="numeric" value="587"></label>
+            <label class="field"><span>Verschlüsselung</span><select name="security"><option value="starttls">STARTTLS (587)</option><option value="ssl">SSL/TLS (465)</option><option value="none">Keine (25)</option></select></label>
+            <label class="field"><span>Benutzer</span><input name="user" autocomplete="off" autocapitalize="none"></label>
+            <label class="field"><span>Passwort</span><input name="pass" type="password" autocomplete="new-password" placeholder=""></label>
+            <label class="field"><span>Absender</span><input name="from" placeholder="NovaClaude &lt;nova@example.com&gt;"></label>
+            <label class="field"><span>Empfänger für Fehlerberichte</span><input name="to" type="email" placeholder="du@beispiel.de"></label>
+            <label class="field"><span>Adresse dieser Oberfläche (für Links in Mails)</span><input name="baseUrl" placeholder="https://192.168.1.5" autocapitalize="none"></label>
+          </div>
+          <button class="btn primary small" type="submit">Speichern</button>
+          <button class="btn secondary small" type="button" id="smtpTest">Test-Mail senden</button>
+          <p class="note-msg" data-msg></p>
+        </form>
+
+        <form id="setLlm" class="box">
+          <h3>Weitere Modelle</h3>
+          <p class="muted small">OpenAI und Ollama als Alternative zu Claude. Sie arbeiten mit eigenen Werkzeugen (Shell, Dateien) im gewählten Ordner, Chats werden getrennt gespeichert. OpenAI wird pro Token über deinen API-Key abgerechnet.</p>
+          <h4>OpenAI</h4>
+          <div class="grid">
+            <label class="field"><span>API-Key</span><input name="oaKey" type="password" autocomplete="off" placeholder="sk-…"></label>
+            <label class="field"><span>API-Adresse</span><input name="oaUrl" autocapitalize="none" placeholder="https://api.openai.com/v1"></label>
+            <label class="field"><span>Modelle (leer = automatisch)</span><input name="oaModels" autocapitalize="none" placeholder="gpt-5, gpt-5-mini"></label>
+          </div>
+          <h4>Ollama</h4>
+          <div class="grid">
+            <label class="field"><span>Adresse</span><input name="olUrl" autocapitalize="none" placeholder="http://192.168.1.x:11434"></label>
+            <label class="field"><span>Modelle (zusätzlich zu installierten)</span><input name="olModels" autocapitalize="none" placeholder="qwen3:27b"></label>
+            <label class="field"><span>Kontextgröße (Tokens)</span><input name="olCtx" type="number" inputmode="numeric" placeholder="32768"></label>
+          </div>
+          <h4>Werkzeuge</h4>
+          <button class="toggle-row" id="llmWeb" type="button"><span><b>Internet-Suche (MCP)</b><small>web_search und fetch_url über die eigene SearXNG-Suche auf diesem Server</small></span><i class="switch"></i></button>
+          <button class="btn primary small" type="submit">Speichern</button>
+          <button class="btn secondary small" type="button" id="llmTest">Verbindung testen</button>
+          <button class="btn ghost small" type="button" id="llmClearKey">Key löschen</button>
+          <p class="note-msg" data-msg></p>
+        </form>
+
+        <div class="box">
+          <h3>Konnektoren</h3>
+          <p class="muted small">MCP-Server aus deinem Claude.ai-Konto und lokale Server. Hinzufügen unter claude.ai → Einstellungen → Konnektoren.</p>
+          <dl class="kv" id="connList"></dl>
+          <button class="btn ghost small" type="button" id="connReload">Aktualisieren</button>
+        </div>
+
+        <div class="box" id="setUpdates">
+          <h3>System-Updates</h3>
+          <button class="toggle-row" id="updEnabled" type="button"><span><b>Automatisch alle 24 Stunden</b><small>systemd-Timer, voller apt-Upgrade</small></span><i class="switch"></i></button>
+          <label class="field"><span>Uhrzeit (Serverzeit)</span><input id="updTime" type="time" value="04:00"></label>
+          <button class="toggle-row" id="notUpdFail" type="button"><span><b>Mail bei Fehler</b></span><i class="switch"></i></button>
+          <button class="toggle-row" id="notUpdOk" type="button"><span><b>Mail auch bei Erfolg</b></span><i class="switch"></i></button>
+          <button class="btn primary small" type="button" id="updSave">Speichern</button>
+          <button class="btn secondary small" type="button" id="updRun">Jetzt ausführen</button>
+          <p class="note-msg" id="updMsg"></p>
+          <pre class="logbox" id="updLog" hidden></pre>
+        </div>
+
+        <div class="box">
+          <h3>System</h3>
+          <dl class="kv" id="sysInfo"></dl>
+          <button class="btn ghost small" type="button" id="sysReload">Aktualisieren</button>
+        </div>
+
+        <div class="box">
+          <h3>Darstellung und Chat (dieses Gerät)</h3>
+          <label class="field"><span>Design</span><select id="prefTheme"><option value="">Automatisch</option><option value="light">Hell</option><option value="dark">Dunkel</option></select></label>
+          <label class="field"><span>Standard-Modell</span><select id="prefModel"><option value="">Standard</option><option value="opus">Opus</option><option value="sonnet">Sonnet</option><option value="haiku">Haiku</option></select></label>
+          <label class="field"><span>Standard-Aufwand</span><select id="prefEffort"><option value="">Auto</option><option value="low">Niedrig</option><option value="medium">Mittel</option><option value="high">Hoch</option><option value="xhigh">Sehr hoch</option><option value="max">Max</option></select></label>
+        </div>
+        <div id="sysSettingsBox" class="sys-settings-box"></div>
+      </div>
+    </main>
+  </div>
+</div>
+
+<dialog id="picker" class="picker">
+  <div class="picker-head">
+    <h3>Ordner auswählen</h3>
+    <button class="icon-btn" id="pickerClose" aria-label="Schließen"><svg><use href="#i-x"/></svg></button>
+  </div>
+  <div class="picker-machines" id="pickerMachines"></div>
+  <nav class="crumbs" id="pickerCrumbs"></nav>
+  <ul class="list tree" id="pickerList"></ul>
+  <div class="picker-foot">
+    <button id="pickerMkdir" class="btn ghost small"><svg><use href="#i-folder-plus"/></svg>Neuer Ordner</button>
+    <span class="grow"></span>
+    <button id="pickerUse" class="btn primary small">Diesen Ordner verwenden</button>
+  </div>
+</dialog>
+
+<dialog id="ghDlg" class="picker gh-dlg">
+  <div class="picker-head">
+    <h3><svg class="gh-ico"><use href="#i-git"/></svg>GitHub</h3>
+    <button class="icon-btn" id="ghClose" aria-label="Schließen"><svg><use href="#i-x"/></svg></button>
+  </div>
+  <div id="ghConnect" class="gh-pad" hidden>
+    <p class="muted small">Verbinde NovaClaude mit deinem GitHub-Konto, um deine Repos (auch private) als Projekte einzubinden. Das Token gilt danach auch für <code>git</code> und <code>gh</code> auf dem Server, damit Claude pullen und pushen kann.</p>
+    <p class="small"><a href="https://github.com/settings/tokens/new?scopes=repo,read:org,workflow&amp;description=NovaClaude" target="_blank" rel="noopener">→ Token auf GitHub erstellen</a> (Rechte <code>repo</code>, <code>read:org</code>, <code>workflow</code>)</p>
+    <label class="field"><span>Personal Access Token</span><input id="ghToken" type="password" autocomplete="off" placeholder="ghp_… oder github_pat_…"></label>
+    <button id="ghSaveToken" class="btn primary wide">Verbinden</button>
+  </div>
+  <div id="ghMain" hidden>
+    <div class="gh-pad gh-row">
+      <span class="gh-who" id="ghWho"></span>
+      <button id="ghSync" class="btn ghost small">Jetzt synchronisieren</button>
+      <button id="ghLogout" class="btn ghost small danger">Trennen</button>
+    </div>
+    <div class="gh-pad gh-toggles">
+      <button class="toggle-row" id="ghAutoClone"><span class="grow"><b>Neue Repos automatisch hinzufügen</b><small>Klont alle eigenen Repos, die noch nicht unter Projekte liegen</small></span><span class="switch"></span></button>
+      <button class="toggle-row" id="ghAutoPull"><span class="grow"><b>Projekte automatisch aktualisieren</b><small>git pull (nur wenn nichts lokal geändert ist) · alle <select id="ghInterval"><option>15</option><option>30</option><option>60</option><option>180</option><option>720</option></select> Min.</small></span><span class="switch"></span></button>
+      <p class="muted small" id="ghLast"></p>
+    </div>
+  </div>
+  <div class="gh-pad gh-url">
+    <input id="ghUrl" placeholder="besitzer/repo oder https://github.com/…">
+    <button id="ghUrlAdd" class="btn primary small">Hinzufügen</button>
+  </div>
+  <div class="gh-pad" id="ghFilterWrap" hidden><input id="ghFilter" type="search" placeholder="Repos durchsuchen …"></div>
+  <ul class="list tree" id="ghList"></ul>
+</dialog>
+
+<dialog id="dlg"><form method="dialog"><pre id="dlgText"></pre><div class="dlg-actions"><button class="btn secondary small">Schließen</button></div></form></dialog>
+
+<script src="/vendor/marked.js"></script>
+<script src="/vendor/purify.js"></script>
+<script src="/app.js"></script>
+<script src="/vendor/xterm.js"></script>
+<script src="/vendor/xterm-fit.js"></script>
+<script src="/sys.js?v=key1"></script>
+</body>
+</html>

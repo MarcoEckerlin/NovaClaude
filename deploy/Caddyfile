@@ -1,0 +1,11 @@
+# NovaClaude – verwaltet von "claude-web domain"
+(claude) {
+	encode zstd gzip
+	reverse_proxy 127.0.0.1:8787
+	request_body {
+		max_size 520MB
+	}
+}
+
+# Eigene Domains (claude-web domain meine.domain.de)
+import /etc/caddy/claude-domains/*
