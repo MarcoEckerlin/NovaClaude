@@ -1,0 +1,54 @@
+name: Desktop-App bauen
+
+on:
+  push:
+    tags: ['desktop-v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    strategy:
+      matrix:
+        include:
+          - os: windows-latest
+            cmd: dist:win
+            files: desktop/dist/*.exe
+          - os: ubuntu-latest
+            cmd: dist:linux
+            files: desktop/dist/*.AppImage
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        working-directory: desktop
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: desktop/package-lock.json
+      - run: npm ci
+      - name: Starttest (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          node node_modules/electron/install.js
+          sudo apt-get install -y -qq xvfb >/dev/null
+          xvfb-run -a npx electron . --smoke --no-sandbox > smoke.log 2>&1 || true
+          grep -v -i dbus smoke.log | tail -20
+          grep -q '"ui":true' smoke.log
+      - run: npm run ${{ matrix.cmd }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: novaclaude-${{ matrix.os }}
+          path: ${{ matrix.files }}
+      - name: An Release anhängen
+        if: startsWith(github.ref, 'refs/tags/desktop-v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: ${{ matrix.files }}
+          prerelease: true
+          name: NovaClaude Desktop ${{ github.ref_name }}
+          body_path: desktop/RELEASE.md

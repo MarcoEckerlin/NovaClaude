@@ -18,6 +18,7 @@ import { publicRoutes, authedRoutes } from './lib/settings-routes.mjs';
 import { mountSys, termUpgrade } from './lib/sys/index.mjs';
 import { githubRoutes } from './lib/github.mjs';
 import { claudeAuthRoutes, noteRunResult, claudeAuthError } from './lib/claude-auth.mjs';
+import { pcPublicRoutes, pcRoutes, pcUpgrade, pcInfo, pcTree, isPcRef, pcIdOf, pcMcpServer, pcLlmTools, pcContextLine, PC_HINT } from './lib/pc.mjs';
 import { llmRoutes, parseModel, runLlm, loadChat, listChats, deleteChat, chatEvents } from './lib/llm.mjs';
 
 // Subscription only: never let an API key slip in, so nothing is billed per token.
@@ -116,6 +117,8 @@ function tokenOf(req) {
 }
 const setCookie = (req, value, maxAge) => `${COOKIE}=${value}; Path=/; Max-Age=${maxAge}; HttpOnly; SameSite=Strict${req.secure ? '; Secure' : ''}`;
 
+pcPublicRoutes(app);
+
 // CSRF: every state-changing request must come from our own origin.
 app.use('/api', (req, res, next) => {
   res.set('Cache-Control', 'no-store');
@@ -165,6 +168,7 @@ app.use('/api', (req, res, next) => {
 authedRoutes(app);
 claudeAuthRoutes(app);
 llmRoutes(app);
+pcRoutes(app);
 
 app.post('/api/logout', (req, res) => {
   destroyLoginSession(tokenOf(req));
@@ -432,6 +436,10 @@ app.get('/api/tree', async (req, res) => {
       return res.json({ machine, path: dir, root: PROJECT_ROOT, dirs, files: entries.filter((e) => e.isFile()).length });
     } catch (e) { return res.status(400).json({ error: e.message }); }
   }
+  if (isPcRef(machine)) {
+    if (!pcInfo(pcIdOf(machine))) return res.status(404).json({ error: 'Unbekannter PC' });
+    try { return res.json({ machine, ...(await pcTree(pcIdOf(machine), String(req.query.path || ''))) }); } catch (e) { return res.status(400).json({ error: e.message }); }
+  }
   if (!loadHosts().some((h) => h.alias === machine)) return res.status(404).json({ error: 'Unbekannte Maschine' });
   const p = String(req.query.path || '');
   const cmd = `p=${shq(p)}; [ -z "$p" ] && p="$HOME"; cd -- "$p" || exit 3; pwd; n=0; for d in */; do [ -d "$d" ] && [ ! -L "\${d%/}" ] && printf '%s\\n' "\${d%/}"; done | head -500; `
@@ -655,18 +663,20 @@ async function startRun(ws, m) {
   try { cwd = inProject(m.cwd || DEFAULT_CWD); } catch { /* stay in project root */ }
   const hostsByAlias = new Map(loadHosts().map((h) => [h.alias, h]));
   const ctx = (Array.isArray(m.context) ? m.context : []).slice(0, 10).map((c) => ({ machine: String(c.machine || ''), path: String(c.path || '').replace(/[\r\n]/g, '').slice(0, 500) }))
-    .filter((c) => c.machine === 'local' || hostsByAlias.has(c.machine));
+    .filter((c) => c.machine === 'local' || hostsByAlias.has(c.machine) || (isPcRef(c.machine) && pcInfo(pcIdOf(c.machine))));
+  const pcs = [...new Set(ctx.filter((c) => isPcRef(c.machine)).map((c) => pcIdOf(c.machine)))].map(pcInfo);
   const localCtx = ctx.find((c) => c.machine === 'local');
   if (localCtx) { try { cwd = inProject(localCtx.path); } catch { /* ignore */ } }
   const ctxLines = ctx.map((c) => (c.machine === 'local'
     ? `- Dieser Server: ${cwd}`
-    : `- Maschine ${c.machine} (ssh ${c.machine}): ${c.path || '~'}`));
+    : isPcRef(c.machine) ? `- ${pcContextLine(pcInfo(pcIdOf(c.machine)), c.path)}`
+      : `- Maschine ${c.machine} (ssh ${c.machine}): ${c.path || '~'}`));
   const connLines = (Array.isArray(m.connectors) ? m.connectors : []).slice(0, 10).map((n) => String(n).replace(/[\r\n]/g, '').slice(0, 100)).filter(Boolean)
     .map((n) => `- Konnektor ${n} (MCP-Tools mcp__${n.replace(/[^A-Za-z0-9_-]/g, '_')}__*)`);
   ctxLines.push(...connLines);
   const attachments = (Array.isArray(m.attachments) ? m.attachments : []).map(String).slice(0, 20);
   let prompt = String(m.text || '').slice(0, 200000);
-  if (ctxLines.length) prompt += `${CONTEXT_MARK}${ctxLines.join('\n')}\nArbeite für diesen Auftrag auf diesen Maschinen in diesen Ordnern und nutze die genannten Konnektoren (lade ihre Tools bei Bedarf per ToolSearch).`;
+  if (ctxLines.length) prompt += `${CONTEXT_MARK}${ctxLines.join('\n')}\nArbeite für diesen Auftrag auf diesen Maschinen in diesen Ordnern und nutze die genannten Konnektoren (lade ihre Tools bei Bedarf per ToolSearch).${pcs.length ? `\n${PC_HINT}` : ''}`;
   if (attachments.length) prompt += `${ATTACH_MARK}${attachments.map((p) => `- ${p}`).join('\n')}`;
   if (!prompt.trim()) return;
 
@@ -689,7 +699,7 @@ async function startRun(ws, m) {
     const ac = new AbortController();
     r.q = { interrupt: async () => ac.abort() };
     try {
-      await runLlm({ id, resume: !!prevChat, modelId: m.model, prompt, cwd, plan: mode === 'plan', effort: EFFORTS.includes(m.effort) ? m.effort : '', systemPrompt: systemPromptAppend(), emit: (ev) => emit(r, ev), signal: ac.signal });
+      await runLlm({ id, resume: !!prevChat, modelId: m.model, prompt, cwd, plan: mode === 'plan', effort: EFFORTS.includes(m.effort) ? m.effort : '', systemPrompt: systemPromptAppend(), extraTools: pcLlmTools(pcs, mode === 'plan'), emit: (ev) => emit(r, ev), signal: ac.signal });
     } catch (e) { emit(r, { k: 'error', text: String(e?.message || e) }); }
     finally {
       r.running = false; r.q = null;
@@ -712,6 +722,7 @@ async function startRun(ws, m) {
         allowDangerouslySkipPermissions: mode === 'bypassPermissions',
         includePartialMessages: true,
         settingSources: ['user', 'project', 'local'],
+        ...(pcs.length ? { mcpServers: { pc: pcMcpServer(pcs) } } : {}),
         systemPrompt: { type: 'preset', preset: 'claude_code', append: systemPromptAppend() },
         stderr: (d) => process.stderr.write(`[claude ${id.slice(0, 8)}] ${d}`),
       },
@@ -787,6 +798,7 @@ server.on('upgrade', (req, socket, head) => {
     up.on('error', () => socket.destroy());
     up.end(); return;
   }
+  if (new URL(req.url, 'http://x').pathname === '/ws/pc') return pcUpgrade(req, socket, head);
   if (new URL(req.url, 'http://x').pathname === '/ws/term') {
     if (!originOk(req) || !getLoginSession(tokenOf(req))) { socket.write('HTTP/1.1 401 Unauthorized\r\n\r\n'); return socket.destroy(); }
     return termUpgrade(req, socket, head);

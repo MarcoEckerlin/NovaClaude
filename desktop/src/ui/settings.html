@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:">
+<title>NovaClaude – Einstellungen</title>
+<link rel="stylesheet" href="settings.css">
+</head>
+<body>
+<header><img src="../../assets/icon.svg" alt=""><div><h1>NovaClaude</h1><span id="ver" class="muted"></span></div><span id="status" class="pill"></span></header>
+
+<section id="pairBox" hidden>
+  <h2>Mit deinem Server koppeln</h2>
+  <p class="muted">Öffne NovaClaude im Browser → <b>System → Maschinen → PC koppeln</b> und gib hier die Adresse und den angezeigten Code ein.</p>
+  <form id="pairForm">
+    <label>Server-Adresse<input name="server" placeholder="https://server.dein-tailnet.ts.net" required autocomplete="url"></label>
+    <label>Kopplungs-Code<input name="code" placeholder="ABCD-EFGH" required autocomplete="off" class="code"></label>
+    <label>Name dieses PCs<input name="name" id="pcName" maxlength="40"></label>
+    <button class="primary" type="submit">Koppeln</button>
+    <p class="err" id="pairErr"></p>
+  </form>
+</section>
+
+<section id="mainBox" hidden>
+  <div class="row"><div><h2 id="pcTitle"></h2><p class="muted" id="serverLine"></p></div>
+    <div class="btns"><button id="openMain" class="primary">NovaClaude öffnen</button></div></div>
+  <label class="switch danger"><input type="checkbox" id="paused"><span>Agent pausieren (Not-Aus) – Claude hat dann keinen Zugriff auf diesen PC</span></label>
+
+  <h2>Freigegebene Ordner</h2>
+  <p class="muted">Claude kann nur in diesen Ordnern arbeiten. <b>Lesen</b>: nur ansehen und suchen. <b>Nachfragen</b>: Änderungen und Befehle musst du hier am PC bestätigen. <b>Voll</b>: ohne Rückfrage.</p>
+  <ul id="folders" class="list"></ul>
+  <button id="addFolder">+ Ordner freigeben</button>
+
+  <h2>Modelle auf diesem PC</h2>
+  <label class="switch"><input type="checkbox" id="shareOllama"><span>Lokales Ollama für NovaClaude freigeben (Modelle erscheinen im Modell-Menü als „Ollama auf PC“)</span></label>
+  <label>Ollama-Adresse<input id="ollamaUrl" placeholder="http://127.0.0.1:11434"></label>
+
+  <h2>Allgemein</h2>
+  <label class="switch" id="autoRow"><input type="checkbox" id="autostart"><span>Beim Anmelden automatisch starten (im Tray)</span></label>
+
+  <h2>Aktivität</h2>
+  <ul id="activity" class="list log"></ul>
+
+  <div class="btns end"><button id="reconnect">Neu verbinden</button><button id="unpair" class="dangerbtn">Entkoppeln</button></div>
+</section>
+<script src="settings.js"></script>
+</body>
+</html>

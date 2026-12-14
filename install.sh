@@ -48,7 +48,7 @@ fi
 
 say "App nach $APP kopieren"
 mkdir -p "$APP"
-rsync -a --delete --exclude .git --exclude node_modules --exclude deploy --exclude install.sh "$SRC"/ "$APP"/
+rsync -a --delete --exclude .git --exclude node_modules --exclude deploy --exclude install.sh --exclude desktop --exclude .github "$SRC"/ "$APP"/
 chown -R "$CU:$CU" "$APP"
 sudo -u "$CU" -H bash -c "cd $APP && npm ci --omit=dev --no-audit --no-fund --silent"
 

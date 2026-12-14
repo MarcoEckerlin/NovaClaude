@@ -1,0 +1,41 @@
+{
+  "name": "novaclaude-desktop",
+  "productName": "NovaClaude",
+  "version": "0.1.0",
+  "description": "NovaClaude Desktop – Web-Oberfläche + Agent, der Projektordner deines PCs für Claude freigibt",
+  "main": "src/main.js",
+  "author": "NovaClaude contributors",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "agent": "node src/headless.js",
+    "dist:win": "electron-builder --win --publish never",
+    "dist:linux": "electron-builder --linux --publish never"
+  },
+  "dependencies": {
+    "ws": "^8.23.2"
+  },
+  "devDependencies": {
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "de.novaclaude.desktop",
+    "productName": "NovaClaude",
+    "artifactName": "NovaClaude-Setup-${version}.${ext}",
+    "files": ["src/**", "assets/**", "package.json"],
+    "directories": { "output": "dist" },
+    "win": { "target": [{ "target": "nsis", "arch": ["x64"] }], "icon": "assets/icon.png" },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "NovaClaude",
+      "runAfterFinish": true
+    },
+    "linux": { "target": ["AppImage"], "category": "Development", "icon": "assets/icon.png", "artifactName": "NovaClaude-${version}.${ext}" }
+  }
+}

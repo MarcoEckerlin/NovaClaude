@@ -17,6 +17,10 @@ let running = new Set();
 let attachments = [];
 let sessions = [];
 let hosts = [];
+let pcs = [];                // gekoppelte PCs (Desktop-App)
+const isPc = (m) => String(m).startsWith('pc:');
+const pcOf = (m) => pcs.find((p) => `pc:${p.id}` === m);
+const machineName = (m) => (m === 'local' ? 'Projekte' : isPc(m) ? (pcOf(m)?.name || 'PC') : m);
 let ctx = [];                // [{ machine: 'local' | alias, path }]
 let ws = null;
 let wsRetry = 0;
@@ -571,6 +575,7 @@ function renderAttachments() {
 // context: machines + folders the next messages refer to
 function ctxLabel(c) {
   if (c.machine === 'local') return c.path === status.projectRoot ? 'Projekte' : c.path.replace(`${status.projectRoot}/`, '');
+  if (isPc(c.machine)) return c.path ? `${machineName(c.machine)}: ${c.path.split('/').slice(-2).join('/')}` : machineName(c.machine);
   return c.path ? `${c.machine}: ${c.path}` : c.machine;
 }
 function setCtx(next) { ctx = next; store.set('cw.ctx', JSON.stringify(ctx)); renderCtx(); }
@@ -578,8 +583,8 @@ function renderCtx() {
   const box = $('#ctxList'); box.replaceChildren();
   ctx.forEach((c, i) => {
     const chip = el('span', 'chip ctx');
-    chip.append(icon(c.machine === 'local' ? 'folder' : 'server'), el('span', '', ctxLabel(c)));
-    chip.title = c.machine === 'local' ? c.path : `ssh ${c.machine} – ${c.path || 'Home-Verzeichnis'}`;
+    chip.append(icon(c.machine === 'local' ? 'folder' : isPc(c.machine) ? 'pc' : 'server'), el('span', '', ctxLabel(c)));
+    chip.title = c.machine === 'local' ? c.path : isPc(c.machine) ? `PC ${machineName(c.machine)} – ${c.path || 'freigegebene Ordner'}${pcOf(c.machine)?.online ? '' : ' (offline)'}` : `ssh ${c.machine} – ${c.path || 'Home-Verzeichnis'}`;
     const x = el('button'); x.append(icon('x')); x.setAttribute('aria-label', 'Entfernen');
     x.addEventListener('click', () => setCtx(ctx.filter((_, j) => j !== i)));
     chip.append(x); box.append(chip);
@@ -598,6 +603,12 @@ function addCtx(c) {
 }
 function renderMachineToggles() {
   const box = $('#machineToggles'); box.replaceChildren();
+  for (const p of pcs) {
+    const m = `pc:${p.id}`; const on = ctx.some((c) => c.machine === m);
+    const b = el('button', on ? 'sel' : ''); b.append(icon('pc'), el('span', '', `${p.name}${p.online ? '' : ' (offline)'}`));
+    b.addEventListener('click', () => { if (on) setCtx(ctx.filter((c) => c.machine !== m)); else openPicker(m); renderMachineToggles(); });
+    box.append(b);
+  }
   if (!hosts.length) {
     const b = el('button'); b.append(icon('plus'), el('span', '', 'Maschine verbinden …'));
     b.addEventListener('click', () => { closeMenus(); showView('hosts'); });
@@ -638,9 +649,9 @@ const MODEL_NAMES = { '': 'Standard', opus: 'Opus', sonnet: 'Sonnet', haiku: 'Ha
 const EFFORT_NAMES = { '': '', low: 'Niedrig', medium: 'Mittel', high: 'Hoch', xhigh: 'Sehr hoch', max: 'Max' };
 // External models (OpenAI / Ollama), ids like "ollama:qwen3:27b".
 let extModels = [];
-const PROVIDER_NAMES = { openai: 'OpenAI', ollama: 'Ollama' };
-const isExt = (m) => /^(openai|ollama):/.test(m || '');
-const modelName = (m) => MODEL_NAMES[m] ?? (isExt(m) ? m.slice(m.indexOf(':') + 1) : m);
+const PROVIDER_NAMES = { openai: 'OpenAI', ollama: 'Ollama', pcollama: 'Ollama auf PC' };
+const isExt = (m) => /^(openai|ollama|pcollama):/.test(m || '');
+const modelName = (m) => MODEL_NAMES[m] ?? extModels.find((x) => x.id === m)?.name ?? (isExt(m) ? m.slice(m.indexOf(':') + 1).replace(/^[a-f0-9]{16}\//, '') : m);
 async function loadExtModels() {
   let r; try { r = await api('GET', '/api/llm/models'); } catch { return null; }
   extModels = r.models;
@@ -718,6 +729,7 @@ function openPicker(machine = 'local', path = '') {
   closeMenus();
   pick.machine = machine; pick.path = path;
   renderPickerMachines();
+  if (pcs.length) refreshPcs().then(renderPickerMachines);
   loadPicker(path);
   $('#picker').showModal();
 }
@@ -725,8 +737,8 @@ $('#pickFolder').addEventListener('click', () => openPicker(ctx.find((c) => c.ma
 $('#pickerClose').addEventListener('click', () => $('#picker').close());
 function renderPickerMachines() {
   const box = $('#pickerMachines'); box.replaceChildren();
-  for (const m of [{ alias: 'local', label: 'Projekte (dieser Server)' }, ...hosts.map((h) => ({ alias: h.alias, label: h.alias }))]) {
-    const b = el('button', m.alias === pick.machine ? 'sel' : ''); b.append(icon(m.alias === 'local' ? 'home' : 'server'), m.label);
+  for (const m of [{ alias: 'local', label: 'Projekte (dieser Server)' }, ...pcs.map((p) => ({ alias: `pc:${p.id}`, label: `${p.name}${p.online ? '' : ' (offline)'}` })), ...hosts.map((h) => ({ alias: h.alias, label: h.alias }))]) {
+    const b = el('button', m.alias === pick.machine ? 'sel' : ''); b.append(icon(m.alias === 'local' ? 'home' : isPc(m.alias) ? 'pc' : 'server'), m.label);
     b.addEventListener('click', () => { pick.machine = m.alias; renderPickerMachines(); loadPicker(''); });
     box.append(b);
   }
@@ -748,18 +760,19 @@ async function loadPicker(p) {
   try {
     const r = await api('GET', `/api/tree?machine=${encodeURIComponent(pick.machine)}&path=${encodeURIComponent(p)}`);
     pick.path = r.path; pick.root = r.root;
-    crumbs($('#pickerCrumbs'), r.root, r.path, loadPicker, pick.machine === 'local' ? 'Projekte' : pick.machine);
+    crumbs($('#pickerCrumbs'), r.root, r.path, loadPicker, r.rootLabel || machineName(pick.machine));
     ul.replaceChildren();
-    if (r.path !== r.root) {
-      const up = el('li', 'dir'); up.append(icon('back'), el('span', 'txt', 'Übergeordneter Ordner'));
-      up.addEventListener('click', () => loadPicker(r.path.replace(/\/[^/]+\/?$/, '') || '/')); ul.append(up);
+    if (r.path !== r.root || r.up != null) {
+      const up = el('li', 'dir'); up.append(icon('back'), el('span', 'txt', r.path === r.root ? 'Alle freigegebenen Ordner' : 'Übergeordneter Ordner'));
+      up.addEventListener('click', () => loadPicker(r.path === r.root ? r.up : (r.path.replace(/\/[^/]+\/?$/, '') || '/'))); ul.append(up);
     }
-    for (const d of r.dirs) {
+    r.dirs.forEach((d, i) => {
       const li = el('li', 'dir'); li.append(icon('folder'), el('span', 'txt', d), icon('chev'));
-      li.addEventListener('click', () => loadPicker(`${r.path.replace(/\/$/, '')}/${d}`)); ul.append(li);
-    }
+      li.addEventListener('click', () => loadPicker(r.dirPaths ? r.dirPaths[i] : `${r.path.replace(/\/$/, '')}/${d}`)); ul.append(li);
+    });
+    $('#pickerUse').disabled = !r.path;
     if (!r.dirs.length) ul.append(el('li', 'empty-li', r.files ? `Keine Unterordner · ${r.files} Datei(en)` : 'Leerer Ordner'));
-    $('#pickerUse').textContent = `„${r.path === r.root && pick.machine === 'local' ? 'Projekte' : r.path.split('/').pop() || '/'}“ verwenden`;
+    $('#pickerUse').textContent = !r.path ? 'Ordner wählen' : `„${r.path === r.root && pick.machine === 'local' ? 'Projekte' : r.path.split('/').pop() || '/'}“ verwenden`;
   } catch (e) { ul.replaceChildren(el('li', 'empty-li', e.message)); }
 }
 $('#pickerUse').addEventListener('click', () => { addCtx({ machine: pick.machine, path: pick.path }); $('#picker').close(); promptEl.focus(); });
@@ -1047,7 +1060,56 @@ $('#fsGitPull').addEventListener('click', async (e) => {
 
 // ---------- Machines ----------
 async function refreshHosts() { try { hosts = (await api('GET', '/api/hosts')).hosts; } catch { /* ignore */ } }
+async function refreshPcs() { try { pcs = (await api('GET', '/api/pcs')).pcs; } catch { /* ignore */ } }
+const MODE_LABEL = { read: 'lesen', ask: 'nachfragen', full: 'voll' };
+async function loadPcs() {
+  await refreshPcs();
+  const ul = $('#pcList'); ul.replaceChildren();
+  for (const p of pcs) {
+    const li = el('li', 'host-li');
+    const txt = el('div', 'txt');
+    const folders = p.folders.map((f) => `${f.name || f.path.split('/').pop()} (${MODE_LABEL[f.mode] || f.mode})`).join(', ');
+    txt.append(el('span', 't', p.name), el('span', 's', `${p.os || 'Desktop'}${p.version ? ` · App ${p.version}` : ''}${p.ollama?.models?.length ? ` · Ollama: ${p.ollama.models.length} Modell(e)` : ''}${folders ? ` · ${folders}` : ' · noch keine Ordner freigegeben'}`));
+    const badge = el('span', `badge ${p.online ? (p.paused ? 'bad' : 'ok') : ''}`, p.online ? (p.paused ? 'pausiert' : 'online') : `offline${p.lastSeen ? ` seit ${new Date(p.lastSeen).toLocaleString('de-DE', { dateStyle: 'short', timeStyle: 'short' })}` : ''}`);
+    const act = el('div', 'actions');
+    const browse = el('button', 'btn ghost small', 'Ordner ansehen');
+    browse.disabled = !p.online;
+    browse.addEventListener('click', () => openPicker(`pc:${p.id}`));
+    const ren = el('button', 'btn ghost small', 'Umbenennen');
+    ren.addEventListener('click', async () => {
+      const name = prompt('Neuer Name für den PC:', p.name); if (!name) return;
+      await api('PUT', `/api/pcs/${p.id}`, { name }).catch((e) => alertBox(e.message)); loadPcs();
+    });
+    const del = el('button', 'btn ghost small danger', 'Entfernen');
+    del.addEventListener('click', async () => {
+      if (!confirm(`${p.name} entkoppeln? Die Desktop-App verliert den Zugang und muss neu gekoppelt werden.`)) return;
+      await api('DELETE', `/api/pcs/${p.id}`).catch((e) => alertBox(e.message));
+      setCtx(ctx.filter((c) => c.machine !== `pc:${p.id}`)); loadPcs();
+    });
+    act.append(browse, ren, del);
+    li.append(icon('pc'), txt, badge, act); ul.append(li);
+  }
+  ul.hidden = !pcs.length;
+}
+$('#pcPair').addEventListener('click', async () => {
+  const box = $('#pcPairBox');
+  try {
+    const r = await api('POST', '/api/pcs/pair');
+    box.replaceChildren(
+      el('p', '', 'In der Desktop-App eingeben:'),
+      el('div', 'pc-code', r.code),
+      el('p', 'muted small', `Server-Adresse: ${location.origin} · gültig ${Math.round(r.expiresIn / 60)} Minuten, nur einmal verwendbar.`));
+    box.hidden = false;
+    const t0 = pcs.length;
+    const iv = setInterval(async () => {
+      await refreshPcs();
+      if (pcs.length > t0 || box.hidden) { clearInterval(iv); box.hidden = true; loadPcs(); }
+    }, 3000);
+    setTimeout(() => clearInterval(iv), r.expiresIn * 1000);
+  } catch (e) { alertBox(e.message); }
+});
 async function loadHosts() {
+  loadPcs();
   await refreshHosts();
   const ul = $('#hostList'); ul.replaceChildren();
   for (const h of hosts) {
@@ -1293,8 +1355,8 @@ async function start() {
   $('#whoami').textContent = me; $('#avatar').textContent = me.slice(0, 1).toUpperCase();
   setCollapsed(!!store.get('cw.collapsed', ''));
   renderSuggestions();
-  await refreshHosts();
-  ctx = ctx.filter((c) => c.machine === 'local' || hosts.some((h) => h.alias === c.machine)); renderCtx();
+  await Promise.all([refreshHosts(), refreshPcs()]);
+  ctx = ctx.filter((c) => c.machine === 'local' || hosts.some((h) => h.alias === c.machine) || pcOf(c.machine)); renderCtx();
   const fromHash = (location.hash.match(/s=([0-9a-f-]{36})/) || [])[1];
   current = fromHash || store.get('cw.session', '') || null;
   await loadSessions();

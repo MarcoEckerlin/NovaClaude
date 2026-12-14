@@ -41,6 +41,12 @@ Dazu kommt eine Systemverwaltung für Homelab und Server: Agenten, Proxmox, Netz
 - Sperre nach Fehlversuchen, die mit jeder weiteren Sperre länger dauert
 - Die App lauscht nur auf `127.0.0.1`. Der Zugang läuft über Tailscale oder Caddy (HTTPS).
 
+**Desktop-App (PC-Agent)** – Branch `desktop`, [Download](https://github.com/MarcoEckerlin/NovaClaude/releases)
+- Windows-App (Electron) mit der Oberfläche, Tray und Autostart
+- Gibt **Projektordner auf dem PC** für Claude frei (Rechte: lesen, nachfragen, voll), auch vom Handy aus über den Server
+- **Lokales Ollama des PCs** als Modell nutzbar („Ollama auf PC“)
+- Kopplung per Einmal-Code, am PC muss kein Port geöffnet werden. Details: [desktop/README.md](desktop/README.md)
+
 ## Installation
 
 Voraussetzungen: **Debian 12/13 oder Ubuntu 22.04/24.04** (frische VM empfohlen), root-Zugang und ein **Claude-Abo** (Pro oder Max).
