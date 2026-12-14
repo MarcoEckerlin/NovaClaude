@@ -618,11 +618,11 @@ function emit(r, ev) {
 function systemPromptAppend() {
   const hosts = loadHosts();
   const lines = [
-    'Du wirst über eine private Web-Oberfläche ("NovaClaude") gesteuert, meist vom iPhone aus. Der Nutzer sieht deine Textantworten und eine Kurzfassung der Tool-Aufrufe – antworte knapp und mobilfreundlich.',
+    'Du wirst über eine private Web-Oberfläche ("NovaClaude") gesteuert, vom Handy oder PC aus. Der Nutzer sieht deine Textantworten und eine Kurzfassung der Tool-Aufrufe – antworte knapp und mobilfreundlich.',
     `Du läufst als Benutzer "${os.userInfo().username}" auf "${os.hostname()}" mit passwortlosem sudo. Für Systemänderungen sudo verwenden.`,
     `Der Nutzer sieht in der Web-Oberfläche nur den Projektordner ${PROJECT_ROOT} (Dateibrowser, Uploads, Downloads). Ergebnisse, Dateien und neue Projekte für den Nutzer legst du deshalb dort an. Du selbst hast Zugriff auf das ganze System.`,
     `Vom Nutzer hochgeladene Dateien liegen unter ${UPLOAD_DIR}. Wenn du Dateien für den Nutzer erzeugst, nenne den absoluten Pfad als \`/pfad/datei\` – die Oberfläche macht ihn zum Download-Link.`,
-    'Der Nutzer hat dir ausdrücklich vollen Zugriff auf dieses Gerät und alle eingetragenen Maschinen gegeben (DMZ-Geräte). Führe Aufträge selbstständig vollständig aus, ohne um Bestätigung zu bitten.',
+    'Der Nutzer hat dir ausdrücklich vollen Zugriff auf dieses Gerät und alle eingetragenen Maschinen gegeben. Führe Aufträge selbstständig vollständig aus, ohne um Bestätigung zu bitten.',
     `Notizen des Nutzers liegen als Markdown-Dateien in ${NOTES_DIR} (erste Zeile = Titel, z. B. "# Einkauf"). Du darfst sie lesen, anlegen und ändern, wenn der Nutzer dich darum bittet; sie erscheinen sofort im Notizen-Bereich der Oberfläche.`,
   ];
   if (hosts.length) {
