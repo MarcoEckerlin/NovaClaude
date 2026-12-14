@@ -143,7 +143,7 @@ dialog::backdrop { background: hsl(var(--ck-overlay) / .45); -webkit-backdrop-fi
 .md code:not(pre code), code { border-radius: 6px; border: 0; background: hsl(var(--ck-default-100)); }
 .md table { border-radius: var(--ck-radius-md); }
 .md th { background: hsl(var(--ck-content2)); }
-.md td, .md th { border-color: var(--ck-divider-color); }
+.md table, .md td, .md th { border-color: var(--ck-divider-color); }
 
 @media (max-width: 899px) {
   .sidebar { box-shadow: var(--ck-shadow-xl); border-right: 0; }

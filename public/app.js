@@ -270,8 +270,28 @@ let tools = new Map();
 let typing = null;
 
 function resetRender() { msgs.replaceChildren(); cur = null; tools = new Map(); typing = null; updateEmpty(); }
-function nearBottom() { return scroller.scrollHeight - scroller.scrollTop - scroller.clientHeight < 140; }
-function scrollDown(force) { if (force || nearBottom()) requestAnimationFrame(() => { scroller.scrollTop = scroller.scrollHeight; }); }
+// Mitscrollen nur, solange man unten ist: Wer beim Streamen nach oben scrollt, bleibt in Ruhe lesen,
+// bis er wieder ganz unten ist oder auf „Neueste“ tippt.
+let stick = true; let lastTop = 0; let userAt = 0;
+const userInput = () => { userAt = Date.now(); };
+function nearBottom(px = 140) { return scroller.scrollHeight - scroller.scrollTop - scroller.clientHeight < px; }
+function updateJump() { $('#jumpNew').hidden = stick || nearBottom(60); }
+scroller.addEventListener('wheel', (e) => { userInput(); if (e.deltaY < 0) { stick = false; updateJump(); } }, { passive: true });
+scroller.addEventListener('touchmove', () => { userInput(); stick = false; }, { passive: true });
+scroller.addEventListener('pointerdown', userInput, { passive: true });
+scroller.addEventListener('keydown', userInput);
+scroller.addEventListener('scroll', () => {
+  const top = scroller.scrollTop;
+  if (nearBottom(40)) stick = true;
+  else if (top < lastTop - 4 && Date.now() - userAt < 1500) stick = false;
+  lastTop = top; updateJump();
+}, { passive: true });
+function scrollDown(force) {
+  if (force) stick = true;
+  if (!stick) return updateJump();
+  requestAnimationFrame(() => { scroller.scrollTop = scroller.scrollHeight; lastTop = scroller.scrollTop; updateJump(); });
+}
+$('#jumpNew').addEventListener('click', () => { scroller.scrollTo({ top: scroller.scrollHeight, behavior: 'smooth' }); stick = true; updateJump(); });
 
 function md(target, raw) {
   target.innerHTML = DOMPurify.sanitize(marked.parse(raw, { breaks: true, gfm: true }));
@@ -286,7 +306,7 @@ function md(target, raw) {
 let mdPending = false;
 function scheduleMd() {
   if (mdPending) return; mdPending = true;
-  requestAnimationFrame(() => { mdPending = false; if (cur) { const b = nearBottom(); md(cur.el, cur.raw); if (b) scrollDown(true); } });
+  requestAnimationFrame(() => { mdPending = false; if (cur) { md(cur.el, cur.raw); scrollDown(); } });
 }
 
 function toolSummary(input = {}) {

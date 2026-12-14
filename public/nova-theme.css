@@ -17,7 +17,7 @@
   --ck-material-thick: hsl(0 0% 100% / .82);
 
   --m-teal: 174 72% 42%; --m-pink: 322 85% 60%; --m-amber: 38 95% 58%;
-  --m-glass: hsl(0 0% 100% / .62); --m-glass-side: hsl(240 50% 99% / .55);
+  --m-glass: hsl(0 0% 100% / .78); --m-glass-side: hsl(240 50% 99% / .72);
   --m-aurora-a: 256 90% 70%; --m-aurora-b: 174 80% 55%; --m-aurora-c: 322 90% 72%; --m-aurora-o: .35;
   --m-dots: hsl(245 40% 30% / .09);
 }
@@ -36,7 +36,7 @@
   --ck-content1: 236 30% 9.5%; --ck-content2: 236 26% 13%; --ck-content3: 236 22% 18%; --ck-content4: 236 20% 24%;
   --ck-divider: 240 40% 92%; --ck-overlay: 236 50% 3%;
   --ck-material-thick: hsl(236 32% 10% / .82);
-  --m-glass: hsl(236 32% 10% / .58); --m-glass-side: hsl(236 36% 7% / .55);
+  --m-glass: hsl(236 32% 10% / .8); --m-glass-side: hsl(236 36% 7% / .78);
   --m-aurora-a: 256 90% 60%; --m-aurora-b: 174 85% 42%; --m-aurora-c: 322 85% 55%; --m-aurora-o: .32;
   --m-dots: hsl(240 60% 90% / .06);
 }
@@ -54,7 +54,7 @@
     --ck-content1: 236 30% 9.5%; --ck-content2: 236 26% 13%; --ck-content3: 236 22% 18%; --ck-content4: 236 20% 24%;
     --ck-divider: 240 40% 92%; --ck-overlay: 236 50% 3%;
     --ck-material-thick: hsl(236 32% 10% / .82);
-    --m-glass: hsl(236 32% 10% / .58); --m-glass-side: hsl(236 36% 7% / .55);
+    --m-glass: hsl(236 32% 10% / .8); --m-glass-side: hsl(236 36% 7% / .78);
     --m-aurora-a: 256 90% 60%; --m-aurora-b: 174 85% 42%; --m-aurora-c: 322 85% 55%; --m-aurora-o: .32;
     --m-dots: hsl(240 60% 90% / .06);
   }
@@ -65,16 +65,15 @@
 
 /* ---------- Hintergrund: Aurora + Punktraster ---------- */
 html, body { background: hsl(var(--ck-background)); }
-body::before, body::after { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+/* Statisch und auf eigener GPU-Ebene: Eine endlose Hintergrund-Animation unter Glasflächen kostet jeden Frame die volle Seite. */
+body::before, body::after { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0; transform: translateZ(0); }
 body::before {
-  background-size: 140% 140%;
   background-repeat: no-repeat;
   background-image:
     radial-gradient(38% 42% at 18% 22%, hsl(var(--m-aurora-a) / var(--m-aurora-o)), transparent 70%),
     radial-gradient(34% 40% at 82% 18%, hsl(var(--m-aurora-b) / calc(var(--m-aurora-o) * .85)), transparent 70%),
     radial-gradient(40% 44% at 70% 86%, hsl(var(--m-aurora-c) / calc(var(--m-aurora-o) * .75)), transparent 70%),
     radial-gradient(30% 34% at 12% 88%, hsl(var(--m-aurora-b) / calc(var(--m-aurora-o) * .5)), transparent 70%);
-  animation: m-aurora 40s ease-in-out infinite alternate;
 }
 body::after {
   background-image: radial-gradient(var(--m-dots) 1px, transparent 1.4px);
@@ -82,27 +81,20 @@ body::after {
   -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 30%, transparent 100%);
   mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 30%, transparent 100%);
 }
-@keyframes m-aurora {
-  0%   { background-position: 0% 0%; }
-  33%  { background-position: 100% 30%; }
-  66%  { background-position: 40% 100%; }
-  100% { background-position: 80% 60%; }
-}
-@media (prefers-reduced-motion: reduce) { body::before { animation: none; } }
 #app, #login { position: relative; z-index: 1; }
 
 /* Flächen durchscheinen lassen */
 .shell, .main, .view, .chat, .page, .notes, .login { background: transparent !important; }
-.sidebar { background: var(--m-glass-side) !important; -webkit-backdrop-filter: blur(24px) saturate(160%); backdrop-filter: blur(24px) saturate(160%); }
-.composer { background: var(--m-glass); -webkit-backdrop-filter: blur(20px) saturate(160%); backdrop-filter: blur(20px) saturate(160%);
+.sidebar { background: var(--m-glass-side) !important; }
+.composer { background: var(--m-glass); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
   box-shadow: 0 10px 40px -12px hsl(var(--ck-primary-500) / .35), inset 0 1px 0 hsl(0 0% 100% / .08); }
 .composer:focus-within { box-shadow: 0 14px 48px -12px hsl(var(--ck-primary-500) / .5), 0 0 0 4px hsl(var(--ck-primary) / .14); }
-.box, .list.boxed, .login-card { background: var(--m-glass); -webkit-backdrop-filter: blur(18px) saturate(150%); backdrop-filter: blur(18px) saturate(150%); }
+.box, .list.boxed, .login-card { background: var(--m-glass); }
 .login-card { padding: 28px 24px; border-radius: var(--ck-radius-2xl); border: var(--ck-hairline); box-shadow: 0 20px 60px -20px hsl(var(--ck-primary-500) / .45); }
-.suggestions button { background: var(--m-glass); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+.suggestions button { background: var(--m-glass); }
 .notes-list-pane { background: var(--m-glass-side); }
 .top { background: transparent; }
-.sys-tabs { background: var(--m-glass); border-radius: var(--ck-radius-lg); padding: 6px; margin: 0 0 4px; border: var(--ck-hairline); -webkit-backdrop-filter: blur(20px) saturate(160%); backdrop-filter: blur(20px) saturate(160%); }
+.sys-tabs { background: var(--m-glass); border-radius: var(--ck-radius-lg); padding: 6px; margin: 0 0 4px; border: var(--ck-hairline); -webkit-backdrop-filter: none; backdrop-filter: none; }
 
 /* ---------- Marken-Akzente ---------- */
 .welcome h1, .login-card h1 {
